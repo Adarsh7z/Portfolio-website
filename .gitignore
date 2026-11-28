@@ -1,0 +1,7 @@
+# the site source builds into out/ (what Cloudflare Pages deploys); local tooling stays out of git
+web/node_modules/
+web/.ssr/
+web/.taste-skill/
+out/.taste-skill/
+.DS_Store
+Thumbs.db

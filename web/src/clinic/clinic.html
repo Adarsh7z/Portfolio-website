@@ -1,0 +1,423 @@
+<!-- ======= CASE STUDY: CLINIC DESK =======
+     Screenshots in case-studies/clinic-desk/ were captured from the app's demo mode:
+     every patient shown is made up. No real patient data appears on this page. -->
+<section id="clinic-desk" aria-labelledby="cs-title">
+  <div class="cs-wrap">
+
+    <header class="cs-intro">
+      <p class="pf-label fade-el">Featured case study</p>
+      <h2 id="cs-title" class="section-heading hg fade-el">Clinic Desk</h2>
+      <p class="cs-lead fade-el d1">
+        The reception desk and doctor's dashboard for <strong>Dr. Anam's Dental Clinic</strong>, my father's new practice.
+        I planned, designed, built, secured and launched it on my own, and it costs <strong>&#8377;0 a month</strong> to run.
+      </p>
+      <dl class="cs-meta fade-el d2">
+        <div><dt>My role</dt><dd>Solo: product, design, code, launch</dd></div>
+        <div><dt>Timeline</dt><dd>19 to 21 Nov 2026</dd></div>
+        <div><dt>Built with</dt><dd>React, TypeScript, Supabase, Cloudflare</dd></div>
+        <div><dt>Users</dt><dd>1 receptionist, 2 doctors</dd></div>
+      </dl>
+    </header>
+
+    <div class="cs-stage fade-el">
+      <div class="cs-browser">
+        <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clinic Desk &middot; Doctor dashboard</span></div>
+        <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: doctor dashboard">
+          <img src="case-studies/clinic-desk/02-doctor-dashboard.webp" width="2160" height="1350" loading="lazy" decoding="async"
+               alt="Doctor dashboard: today's due, treated, follow-up and missed counts above a list of today's patients with medical alerts"/>
+          <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+        </button>
+      </div>
+      <div class="cs-phone" aria-hidden="true">
+        <img src="case-studies/clinic-desk/10-mobile-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async" alt=""/>
+      </div>
+      <div class="cs-live"><span class="cs-live-dot" aria-hidden="true"></span>Live on Cloudflare &middot; staff login only</div>
+    </div>
+
+    <div class="cs-stats">
+      <div class="cs-stat fade-el"><div class="cs-stat-num" data-count="74">74</div><p class="cs-stat-label">automated security tests, all passing</p></div>
+      <div class="cs-stat fade-el d1"><div class="cs-stat-num" data-count="3">3</div><p class="cs-stat-label">days from empty folder to live app</p></div>
+      <div class="cs-stat fade-el d2"><div class="cs-stat-num">&#8377;<span data-count="0">0</span></div><p class="cs-stat-label">monthly running cost, on free tiers</p></div>
+      <div class="cs-stat fade-el d3"><div class="cs-stat-num" data-count="2">2</div><p class="cs-stat-label">portals with separate logins: Doctor and Reception</p></div>
+    </div>
+
+    <!-- The brief -->
+    <div class="cs-block">
+      <p class="cs-kicker fade-el">The brief</p>
+      <h3 class="cs-h3 fade-el">A new clinic, a paper register, and <span class="cs-serif">no budget for software.</span></h3>
+      <div class="cs-brief">
+        <div class="cs-card fade-el">
+          <h4><i class="fa-solid fa-triangle-exclamation"></i>The problem</h4>
+          <p>My parents were opening a dental clinic. With a paper register, follow-ups get forgotten, missed appointments go unnoticed, and the doctor's notes live in a notebook nobody else should read.</p>
+          <p>Clinic software charges a monthly fee and is built for hospitals. This clinic needed <strong>one simple screen for the front desk</strong>, one for the doctors, and nothing it would pay for every month.</p>
+          <div class="cs-goals">
+            <span class="cs-chip"><i class="fa-solid fa-hand-pointer"></i>Usable on day one</span>
+            <span class="cs-chip"><i class="fa-solid fa-lock"></i>Private medical notes</span>
+            <span class="cs-chip"><i class="fa-solid fa-indian-rupee-sign"></i>Free to run</span>
+            <span class="cs-chip"><i class="fa-solid fa-mobile-screen"></i>Works on a phone</span>
+          </div>
+        </div>
+        <div class="cs-card fade-el d1">
+          <h4><i class="fa-solid fa-user-group"></i>Who uses it</h4>
+          <ul class="cs-users">
+            <li><span class="cs-ico"><i class="fa-solid fa-calendar-check"></i></span>
+              <p><strong>The receptionist</strong> registers patients, books visits, marks arrivals and works through the follow-up call list.</p></li>
+            <li><span class="cs-ico"><i class="fa-solid fa-user-doctor"></i></span>
+              <p><strong>The doctors</strong> (my parents, sharing one login) see who is due, mark treatments, write private notes and set follow-ups.</p></li>
+            <li><span class="cs-ico"><i class="fa-solid fa-desktop"></i></span>
+              <p><strong>The reception PC</strong> is a modest Dell i3 with a hard drive, so the app had to stay small and fast.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- How I built it -->
+    <div class="cs-block">
+      <p class="cs-kicker fade-el">How I built it</p>
+      <h3 class="cs-h3 fade-el">Six steps, <span class="cs-serif">from scope to go-live.</span></h3>
+      <p class="cs-sub fade-el">Each step ended with something that worked and was committed to Git, so nothing was built on guesswork.</p>
+
+      <div class="cs-timeline" id="cs-steps">
+      <span class="cs-rail" aria-hidden="true"><span class="cs-rail-fill" id="cs-rail-fill"></span></span>
+      <ol class="cs-steps">
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">01</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 1 &middot; 19 Nov</p>
+            <h4>Cut the scope to what a small clinic uses</h4>
+            <p>An earlier attempt of mine was overbuilt. I kept its good ideas and rebuilt around what a one-receptionist clinic does every day.</p>
+            <ul>
+              <li>Patients, visits, follow-ups and doctor's notes: nothing else</li>
+              <li>Clinic rules written down first: Mon to Sat, last booking 6:30 PM</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-cut">
+              <div class="cs-cut-head"><span>First attempt</span><span></span><span>Clinic Desk</span></div>
+              <div class="cs-cut-row"><s>12 database tables</s><i class="fa-solid fa-arrow-right"></i><b>4 tables</b></div>
+              <div class="cs-cut-row"><s>Paid WhatsApp API</s><i class="fa-solid fa-arrow-right"></i><b>Free wa.me links</b></div>
+              <div class="cs-cut-row"><s>Interactive tooth chart</s><i class="fa-solid fa-arrow-right"></i><b>Quick-pick treatments</b></div>
+              <div class="cs-cut-row"><s>Login that took any password</s><i class="fa-solid fa-arrow-right"></i><b>Real role-checked logins</b></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">02</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 2 &middot; 19 Nov</p>
+            <h4>Design every screen before the database</h4>
+            <p>I built all the screens in React and Tailwind on top of sample data, so the flow could be clicked through and changed cheaply before anything was stored.</p>
+            <ul>
+              <li>Branding matched to the clinic's website: ivory, espresso and bronze</li>
+              <li>One landing page with two doors: Doctor and Reception desk</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-shot">
+              <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: landing page with Doctor and Reception desk doors">
+                <img src="case-studies/clinic-desk/01-landing.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                     alt="Clinic Desk landing page with two doors: Doctor and Reception desk"/>
+                <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">03</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 3 &middot; 20 Nov</p>
+            <h4>Lock down the database, then prove it</h4>
+            <p>Patient data sits in Postgres on Supabase. The security rules live in the database itself, not just in the screens, so a hidden button can't be worked around.</p>
+            <ul>
+              <li>Row Level Security on every table</li>
+              <li>Clinic hours enforced by the database: no Sunday or 7 PM bookings</li>
+              <li>74 automated tests run against a real Postgres before every change</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-term" role="img" aria-label="Terminal output of the security test run: 74 passed, 0 failed">
+              <div class="cs-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>npm run test:db</span></div>
+<pre aria-hidden="true"><span class="t-grp">Logged-out visitor</span>
+  <span class="t-ok">&#10003;</span> cannot read patients <span class="t-dim">(refused)</span>
+  <span class="t-ok">&#10003;</span> cannot read doctor notes <span class="t-dim">(refused)</span>
+<span class="t-grp">Reception</span>
+  <span class="t-ok">&#10003;</span> cannot book on a Sunday <span class="t-dim">(refused)</span>
+  <span class="t-ok">&#10003;</span> cannot book 7:00 PM <span class="t-dim">(refused)</span>
+  <span class="t-ok">&#10003;</span> cannot add themselves as doctor <span class="t-dim">(refused)</span>
+<span class="t-grp">Reception, after treatment</span>
+  <span class="t-ok">&#10003;</span> sees ZERO doctor notes
+<span class="t-grp">Undo treated</span>
+  <span class="t-ok">&#10003;</span> the doctor's private note is kept
+  <span class="t-ok">&#10003;</span> &hellip;and changed nothing (all-or-nothing)
+
+<span class="t-sum">74 passed, 0 failed</span></pre>
+            </div>
+          </div>
+        </li>
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">04</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 4 &middot; 20 Nov</p>
+            <h4>Two doors, real logins</h4>
+            <p>Each person signs in to their own portal. The receptionist can't get through the doctor's door, and even if someone forced the page open, the database would still refuse every doctor-only action.</p>
+            <ul>
+              <li>Doctor sessions log out after 15 idle minutes</li>
+              <li>Sessions end when the browser closes, on a shared PC</li>
+              <li>Short usernames like <code>reception</code> instead of long emails</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-shot">
+              <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: reception visits screen">
+                <img src="case-studies/clinic-desk/05-reception-visits.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                     alt="Reception portal: today's visits with times, patients, reasons and arrival status"/>
+                <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">05</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 5 &middot; 20 Nov</p>
+            <h4>Connect real data, updating live</h4>
+            <p>When reception marks a patient as arrived, the doctor's dashboard updates on its own. No refreshing, no shouting across the clinic.</p>
+            <ul>
+              <li>Live updates on patients, visits and notes</li>
+              <li>Marking treated books the follow-up in the same step</li>
+              <li>Tested end to end on the live database, then wiped clean</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-shot">
+              <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: mark as treated window">
+                <img src="case-studies/clinic-desk/03-treat-modal.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                     alt="Mark as treated window with quick-pick treatments, private clinical notes and follow-up choices from 1 week to 6 months"/>
+                <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <li class="cs-step">
+          <span class="cs-step-num" aria-hidden="true">06</span>
+          <div class="cs-step-text fade-el">
+            <p class="cs-step-date">Step 6 &middot; 21 Nov</p>
+            <h4>Go live for &#8377;0, then polish</h4>
+            <p>Deployed to Cloudflare with strict security headers, then refined after testing with my family: editing patients and bookings, an undo for the doctor, and a fix for tapping patients on phones.</p>
+            <ul>
+              <li>Content Security Policy and HTTPS-only headers</li>
+              <li>Responsive layout checked at phone size</li>
+              <li>A go-live guide so the clinic can run it without me</li>
+            </ul>
+          </div>
+          <div class="cs-step-visual fade-el d1">
+            <div class="cs-shot">
+              <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: patient history panel">
+                <img src="case-studies/clinic-desk/04-patient-history.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                     alt="Patient panel with date of birth and age, medical alerts, visit history, a private doctor's note and an Undo treated button"/>
+                <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+              </button>
+            </div>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+
+    <!-- What makes it different -->
+    <div class="cs-block">
+      <p class="cs-kicker fade-el">What makes it different</p>
+      <h3 class="cs-h3 fade-el">The problems <span class="cs-serif">nobody asked me to solve.</span></h3>
+      <p class="cs-sub fade-el">Most of the work wasn't the screens. It was the details that decide whether a small clinic can trust the app with its patients.</p>
+
+      <div class="cs-bento">
+        <article class="cs-card cs-feat wide fade-el">
+          <span class="cs-feat-ico green"><i class="fa-solid fa-file-excel"></i></span>
+          <h4>One-click Excel backup</h4>
+          <p>The free database plan has no automatic backups, so I built one. A single button saves every patient, visit and note into a tidy three-sheet workbook. The Excel library loads only when the button is pressed, keeping the app fast, and the dashboard nudges the doctor if a week passes without a backup.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <div class="cs-xls">
+              <div class="cs-xls-top"><i class="fa-solid fa-file-excel"></i>anams-clinic-backup.xlsx</div>
+              <table>
+                <tr><th class="n"></th><th>Name</th><th>Mobile</th><th>Age</th><th>Medical alerts</th></tr>
+                <tr><td class="n">2</td><td>Arjun Reddy</td><td>90000 00003</td><td>31 yrs</td><td></td></tr>
+                <tr><td class="n">3</td><td>Lakshmi Devi</td><td>90000 00002</td><td>64 yrs</td><td>Blood thinners</td></tr>
+                <tr><td class="n">4</td><td>Priya Sharma</td><td>90000 00006</td><td>36 yrs</td><td>Pregnant</td></tr>
+              </table>
+              <div class="cs-xls-tabs"><span class="on">Patients</span><span>Visits</span><span>Doctor's notes (private)</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card cs-feat wide fade-el d1">
+          <span class="cs-feat-ico"><i class="fa-solid fa-route"></i></span>
+          <h4>Beat an internet provider's block</h4>
+          <p>Halfway through, the app couldn't reach its database: some Indian internet providers block Supabase's addresses outright. I traced it to the provider, then built a small Cloudflare Worker that relays the traffic, so the clinic works on any connection.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <div class="cs-net">
+              <div class="cs-node"><b><i class="fa-solid fa-display"></i></b>Clinic PC</div>
+              <span class="cs-link"></span>
+              <div class="cs-node cf"><b><i class="fa-brands fa-cloudflare"></i></b>App</div>
+              <span class="cs-link"></span>
+              <div class="cs-node cf"><b><i class="fa-solid fa-shuffle"></i></b>My bridge</div>
+              <span class="cs-link"></span>
+              <div class="cs-node db"><b><i class="fa-solid fa-database"></i></b>Supabase</div>
+            </div>
+            <p class="cs-block-note"><i class="fa-solid fa-ban"></i><s>Clinic PC &rarr; Supabase directly</s>&nbsp;blocked by the provider</p>
+          </div>
+        </article>
+
+        <article class="cs-card cs-feat fade-el">
+          <span class="cs-feat-ico green"><i class="fa-brands fa-whatsapp"></i></span>
+          <h4>Free WhatsApp reminders</h4>
+          <p>Instead of a paid messaging service, one click opens WhatsApp with the reminder already written. Messages carry only name, date and time, never anything medical.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <div class="cs-wa"><div class="cs-wa-msg">Hello Sneha, this is a reminder from Dr. Anam's Dental Clinic about your appointment on Tue, 24 Nov at 10:30 AM.<small>10:02</small></div></div>
+          </div>
+        </article>
+
+        <article class="cs-card cs-feat fade-el d1">
+          <span class="cs-feat-ico bronze"><i class="fa-solid fa-user-lock"></i></span>
+          <h4>Notes only a doctor can read</h4>
+          <p>Clinical notes sit in their own table that only the doctor role can open. Reception sees treatments, never the notes, and the tests prove it.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <ul class="cs-locks">
+              <li><i class="fa-solid fa-check"></i>reception sees ZERO doctor notes</li>
+              <li><i class="fa-solid fa-check"></i>cannot write a doctor note</li>
+              <li><i class="fa-solid fa-check"></i>cannot change staff roles</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cs-card cs-feat full-md fade-el d2">
+          <span class="cs-feat-ico"><i class="fa-solid fa-heart-pulse"></i></span>
+          <h4>An app that never falls asleep</h4>
+          <p>Free Supabase projects pause after a week of quiet. A scheduled Cloudflare job checks in every six hours, so the clinic never opens to a sleeping app.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <div class="cs-cron">
+              <div class="cs-clock"><span></span></div>
+              <div><code>0 */6 * * *</code><p>Keep-alive check, four times a day</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cs-card cs-feat wide fade-el">
+          <span class="cs-feat-ico bronze"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <h4>Small touches for the front desk</h4>
+          <ul class="cs-ticks">
+            <li>Age appears the moment a date of birth is typed</li>
+            <li>Sundays and after-hours times can't be booked</li>
+            <li>Family members can share one phone number</li>
+            <li>Medical alerts are one tap and show in red everywhere</li>
+            <li>Indian numbers accepted with +91, 0 or spaces</li>
+            <li>The doctor's follow-ups land in reception's call list</li>
+          </ul>
+        </article>
+
+        <article class="cs-card cs-feat wide fade-el d1">
+          <span class="cs-feat-ico"><i class="fa-solid fa-flask"></i></span>
+          <h4>A safe demo mode</h4>
+          <p>A sample-data mode lets me test, train staff and take screenshots without touching real records. It only works on my laptop and can never switch on in the live app. Every patient on this page comes from it.</p>
+          <div class="cs-viz" aria-hidden="true">
+            <div class="cs-goals" style="margin-top:0">
+              <span class="cs-chip"><i class="fa-solid fa-user-secret"></i>Made-up patients</span>
+              <span class="cs-chip"><i class="fa-solid fa-laptop-code"></i>Laptop only</span>
+              <span class="cs-chip"><i class="fa-solid fa-shield-halved"></i>Off in production</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <div class="cs-block">
+      <p class="cs-kicker fade-el">Inside the app</p>
+      <h3 class="cs-h3 fade-el">Every screen, <span class="cs-serif">click to look closer.</span></h3>
+
+      <div class="cs-gallery">
+        <div class="cs-g wide-g fade-el">
+          <div class="cs-g-head"><span>New patient</span><em>Reception</em></div>
+          <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: new patient form">
+            <img src="case-studies/clinic-desk/06-new-patient.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                 alt="New patient form where the age appears next to the date of birth, with one-tap medical alert chips"/>
+            <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+        <div class="cs-g wide-g fade-el d1">
+          <div class="cs-g-head"><span>Book a visit</span><em>Reception</em></div>
+          <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: book a visit form">
+            <img src="case-studies/clinic-desk/07-book-visit.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                 alt="Book a visit form with patient search, date, a time list from 10 AM to 6:30 PM and quick-pick reasons"/>
+            <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+        <div class="cs-g wide-g fade-el">
+          <div class="cs-g-head"><span>Follow-up calls</span><em>Reception</em></div>
+          <button type="button" class="cs-zoom" data-cs-group aria-label="Enlarge: follow-up calls list">
+            <img src="case-studies/clinic-desk/08-follow-up-calls.webp" width="2160" height="1350" loading="lazy" decoding="async"
+                 alt="Follow-up call list: follow-ups to confirm, missed appointments to rebook and tomorrow's reminders, each with Call and WhatsApp buttons"/>
+            <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+        <div class="cs-g phone fade-el d1">
+          <div class="cs-g-head"><span>Dashboard</span><em>Phone</em></div>
+          <button type="button" class="cs-zoom" data-cs-group data-cs-phone aria-label="Enlarge: doctor dashboard on a phone">
+            <img src="case-studies/clinic-desk/10-mobile-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async"
+                 alt="Doctor dashboard on a phone"/>
+            <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+        <div class="cs-g phone fade-el d2">
+          <div class="cs-g-head"><span>Patient file</span><em>Phone</em></div>
+          <button type="button" class="cs-zoom" data-cs-group data-cs-phone aria-label="Enlarge: patient file on a phone">
+            <img src="case-studies/clinic-desk/11-mobile-patient.webp" width="780" height="1688" loading="lazy" decoding="async"
+                 alt="Patient file on a phone with visit history and a private doctor's note"/>
+            <span class="cs-zoom-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outro -->
+    <div class="cs-block">
+      <p class="cs-kicker fade-el">Takeaways</p>
+      <h3 class="cs-h3 fade-el">What this project <span class="cs-serif">taught me.</span></h3>
+      <div class="cs-outro">
+        <div class="cs-card fade-el">
+          <ol class="cs-learn">
+            <li><p><strong>Cutting scope is a feature.</strong> Dropping two thirds of my first plan is why the clinic got a working app in three days.</p></li>
+            <li><p><strong>Security belongs in the database.</strong> Rules that live under the screens hold, even if someone gets clever with the browser.</p></li>
+            <li><p><strong>Real users find real bugs.</strong> A tap that failed only on phones turned up in family testing, never on my laptop.</p></li>
+          </ol>
+        </div>
+        <div class="cs-card fade-el d1">
+          <h4><i class="fa-solid fa-layer-group"></i>Tools I used</h4>
+          <div class="cs-stack">
+            <span class="cs-chip"><i class="fa-brands fa-react"></i>React 19</span>
+            <span class="cs-chip"><i class="fa-solid fa-code"></i>TypeScript</span>
+            <span class="cs-chip"><i class="fa-solid fa-wind"></i>Tailwind CSS</span>
+            <span class="cs-chip"><i class="fa-solid fa-bolt"></i>Vite</span>
+            <span class="cs-chip"><i class="fa-solid fa-database"></i>Supabase &middot; Postgres</span>
+            <span class="cs-chip"><i class="fa-brands fa-cloudflare"></i>Cloudflare Workers</span>
+            <span class="cs-chip"><i class="fa-solid fa-file-excel"></i>ExcelJS</span>
+            <span class="cs-chip"><i class="fa-brands fa-whatsapp"></i>WhatsApp links</span>
+            <span class="cs-chip"><i class="fa-brands fa-git-alt"></i>Git &amp; GitHub</span>
+            <span class="cs-chip"><i class="fa-solid fa-robot"></i>Claude Code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-cta fade-el">
+        <a href="#contact" class="cs-btn primary"><i class="fa-regular fa-comments"></i>Ask me about this project</a>
+        <a href="#work" class="cs-btn ghost">See my other work<i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+    </div>
+
+  </div>
+</section>

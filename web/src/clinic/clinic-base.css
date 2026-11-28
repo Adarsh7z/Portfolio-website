@@ -1,0 +1,56 @@
+/* The Clinic Desk case study is kept exactly as it was designed on the old site: this file rebuilds,
+   inside .cd-host only, the base that section stood on (the old reset, tokens, body type, links and the
+   shared helpers .section-heading, .hg, .pf-label and .fade-el), and undoes the design kit's element
+   rules (headings, paragraphs) there. clinic-raw.css, the section's own CSS, loads after it. */
+.cd-host {
+  --bg: #0b0e13; --card-bg: #131922; --fg: #E7ECF2; --fg-muted: rgba(231, 236, 242, 0.66);
+  --purple: #6f9bd4; --pink: #a7c4e8; --accent: #a7c4e8; --accent-glow: rgba(167, 196, 232, 0.15);
+  --border: rgba(231, 236, 242, 0.13); --border-hover: rgba(124, 164, 216, 0.5);
+  position: relative; background: var(--bg); color: var(--fg);
+  font-family: 'Kanit', sans-serif; font-size: 16px; line-height: normal; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+.cd-host :where(*, *::before, *::after) { box-sizing: border-box; margin: 0; padding: 0; }
+.cd-host :where(h1, h2, h3, h4) {
+  font-family: inherit; font-weight: bold; letter-spacing: normal; line-height: normal;
+  text-wrap: wrap; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;
+}
+.cd-host :where(h2) { font-size: 1.5em; }
+.cd-host :where(h3) { font-size: 1.17em; }
+.cd-host :where(h4) { font-size: 1em; }
+.cd-host :where(p) { text-wrap: wrap; }
+.cd-host :where(ul, ol) { list-style: none; }
+.cd-host :where(a) { text-decoration: none; color: inherit; transition: all .25s ease; }
+.cd-host :where(a):hover { opacity: .85; }
+.cd-host :where(img) { display: block; max-width: 100%; }
+.cd-host :where(a, button, [role="button"]) { touch-action: manipulation; }
+
+.cd-host .hg {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.cd-host .section-heading {
+  font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: -.02em; text-align: center;
+  font-size: clamp(2.5rem, 8vw, 120px); margin-bottom: 3rem; z-index: 10;
+}
+.cd-host .pf-label {
+  font-size: .85rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--fg-muted); margin-bottom: .75rem; font-weight: 500;
+}
+.cd-host .fade-el {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s cubic-bezier(.25, .1, .25, 1), transform .7s cubic-bezier(.25, .1, .25, 1);
+}
+.cd-host .fade-el.visible { opacity: 1; transform: none; }
+.cd-host .d1 { transition-delay: .1s; }
+.cd-host .d2 { transition-delay: .2s; }
+.cd-host .d3 { transition-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .cd-host .fade-el { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1023px) {
+  .cd-host section { padding-left: clamp(1.25rem, 4vw, 2.5rem) !important; padding-right: clamp(1.25rem, 4vw, 2.5rem) !important; }
+  .cd-host :where(img) { height: auto; }
+}
+/* without script (the head line never ran) nothing waits to fade in */
+html:not(.mo-js) .cd-host .fade-el { opacity: 1; transform: none; }
