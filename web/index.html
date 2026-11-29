@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <!-- the name face and the heading face are self-hosted (public/fonts, see LICENSES.md); the two seen first load early -->
-<link rel="preload" href="./fonts/Merchant-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/MeshedDisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/Nohemi-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the Clinic Desk case study's icon font -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,20 +35,20 @@
 <link rel="stylesheet" href="./assets/icons/icon.css">
 <!-- keep this <style> after the links: layout.css resets --ly-scale -->
 <style>
-/* the type system: Merchant is the signature face (the name, the Clinic Desk title, and in its Light the emphasised
-   half of a case-study heading; each file covers a range of weights, so nothing is faux-bolded);
+/* the type system: Meshed Display Light is the signature face (the name, the Clinic Desk title); Merchant Light the
+   emphasised half of a case-study heading (each file covers a range of weights, so nothing is faux-bolded);
    Nohemi the headings; Geist the reading text; Geist Mono the small capital labels. */
 @font-face { font-family: "Nohemi"; src: url("./fonts/Nohemi-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Nohemi"; src: url("./fonts/Nohemi-Medium.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
-@font-face { font-family: "Merchant"; src: url("./fonts/Merchant-Light.woff2") format("woff2"); font-weight: 100 399; font-display: swap; }
-@font-face { font-family: "Merchant"; src: url("./fonts/Merchant-Regular.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Meshed Display"; src: url("./fonts/MeshedDisplay-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Merchant"; src: url("./fonts/Merchant-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: dark;
   --p-bg: #0b0e13; --p-surface: #131922; --p-ink: #e7ecf2; --p-muted: #8f9aaa;
   --p-accent: #a7c4e8; --p-accent-ink: #0b0e13; --p-action: #a7c4e8; --p-action-ink: #0b0e13;
   --p-inv-bg: #05070a; --p-inv-surface: #10151c; --p-inv-ink: #e7ecf2; --p-inv-muted: #808b9b;
   --p-inv-accent: #a7c4e8; --p-inv-accent-ink: #05070a; --p-inv-action: #a7c4e8; --p-inv-action-ink: #05070a;
-  --font-name: "Merchant", Georgia, serif;
+  --font-name: "Meshed Display", Georgia, serif;
   --font-display: "Nohemi", "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -67,7 +67,7 @@
 <body>
 <!-- type: service (a person who is hired; site-kind other)
      deal: hero statement (a Three.js dot field as its ground), nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons block, mark dots, grounds none
-     palette night-steel (the client asked for a dark ground, after his old site and the sample: near-black with a cool steel-blue accent), type: Merchant (the name, the Clinic Desk title, case-study accents), Nohemi (headings), Geist (text), Geist Mono (labels), from the client's own font files
+     palette night-steel (the client asked for a dark ground, after his old site and the sample: near-black with a cool steel-blue accent), type: Meshed Display Light (the name, the Clinic Desk title), Merchant Light (case-study accents), Nohemi (headings), Geist (text), Geist Mono (labels), from the client's own font files
      moments: photo-chapters (#programmes)
      effect: one Three.js globe (#education), asked for by the client -->
 <div id="root"></div>

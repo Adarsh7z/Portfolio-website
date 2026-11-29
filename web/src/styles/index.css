@@ -21,17 +21,17 @@
 .hero__field.is-on { opacity: 1; }
 .hero__field canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 .hero--name h1 { max-width: none; font-size: inherit; line-height: 1; letter-spacing: normal; }
-/* the name, in Merchant, in its own capitals: the line is 5.92em wide, so 100cqi / 9.25 gives it about two thirds
+/* the name, in Meshed Display Light, in its own capitals: the line is 5.44em wide, so 100cqi / 8.5 gives it about two thirds
    of the column on a desktop, four fifths on a tablet and all of it, still one line, on a phone (the heading holds
    three lines at most there: the name and the two of the role). */
 .hero--name .hero__in { container-type: inline-size; }
-.hero__name { display: block; font-family: var(--font-name); font-weight: 400; font-size: calc(100cqi / 9.25);
-  line-height: 1; letter-spacing: -0.012em; white-space: nowrap; }
+.hero__name { display: block; font-family: var(--font-name); font-weight: 400; font-size: calc(100cqi / 8.5);
+  line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 .hero__role { display: block; margin-top: clamp(var(--s-3), 1.4vw, var(--s-4)); font: 400 clamp(20px, 2.1vw, 30px)/1.2 var(--font-display);
   letter-spacing: -0.02em; color: var(--p-accent); }
 .hero--name .hero__lead { color: var(--muted); max-width: 46ch; }
-@media (min-width: 640px) and (max-width: 1023px) { .hero__name { font-size: calc(100cqi / 7.4); } }
-@media (max-width: 639px) { .hero__name { font-size: calc(100cqi / 6.1); } }
+@media (min-width: 640px) and (max-width: 1023px) { .hero__name { font-size: calc(100cqi / 6.8); } }
+@media (max-width: 639px) { .hero__name { font-size: calc(100cqi / 5.65); } }
 
 /* type rules beyond the tokens: small labels are Geist Mono capitals, tracked open; the facts' values and the
    figures are Nohemi; reading text keeps Geist with its own tracking */
@@ -46,7 +46,7 @@ h3, .t-h3 { letter-spacing: -0.02em; }
 .section-head > p, .lead, .t-lead { letter-spacing: -0.005em; }
 .btn { letter-spacing: -0.005em; }
 /* the name again, small, in the footer */
-.footer .nav__logo { font: 400 34px/1 var(--font-name); letter-spacing: -0.012em; gap: var(--s-3); }
+.footer .nav__logo { font: 400 36px/1 var(--font-name); letter-spacing: -0.01em; gap: var(--s-3); }
 
 /* the bar carries no name (the hero sets it large): the first word stands on the left line, its padding outside it */
 @media (min-width: 1024px) { .nav__links { margin-left: calc(var(--s-3) * -1); } }
