@@ -20,11 +20,33 @@
           mask-image: linear-gradient(to bottom, transparent 22%, #000 58%); }
 .hero__field.is-on { opacity: 1; }
 .hero__field canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-.hero--name h1 { max-width: none; font-size: inherit; line-height: 1; }
-.hero__name { display: block; font-size: clamp(56px, 9.6vw, 148px); line-height: .94; letter-spacing: -0.045em; font-weight: 500; }
-.hero__role { display: block; margin-top: var(--s-5); font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.01em;
-  font-weight: 400; color: var(--p-accent); }
-.hero--name .hero__lead { color: var(--muted); max-width: 40ch; }
+.hero--name h1 { max-width: none; font-size: inherit; line-height: 1; letter-spacing: normal; }
+/* the name, in Merchant, in its own capitals: the line is 5.92em wide, so 100cqi / 9.25 gives it about two thirds
+   of the column on a desktop, four fifths on a tablet and all of it, still one line, on a phone (the heading holds
+   three lines at most there: the name and the two of the role). */
+.hero--name .hero__in { container-type: inline-size; }
+.hero__name { display: block; font-family: var(--font-name); font-weight: 400; font-size: calc(100cqi / 9.25);
+  line-height: 1; letter-spacing: -0.012em; white-space: nowrap; }
+.hero__role { display: block; margin-top: clamp(var(--s-3), 1.4vw, var(--s-4)); font: 400 clamp(20px, 2.1vw, 30px)/1.2 var(--font-display);
+  letter-spacing: -0.02em; color: var(--p-accent); }
+.hero--name .hero__lead { color: var(--muted); max-width: 46ch; }
+@media (min-width: 640px) and (max-width: 1023px) { .hero__name { font-size: calc(100cqi / 7.4); } }
+@media (max-width: 639px) { .hero__name { font-size: calc(100cqi / 6.1); } }
+
+/* type rules beyond the tokens: small labels are Geist Mono capitals, tracked open; the facts' values and the
+   figures are Nohemi; reading text keeps Geist with its own tracking */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.t-label, .section-head > .t-label, .hero__facts dt, .footer :is(h3, h4):not(.closing__cta *) { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.4;
+  letter-spacing: .09em; text-transform: uppercase; }
+.hero__facts dd { font: 400 17px/1.35 var(--font-display); letter-spacing: -0.005em; }
+@media (min-width: 1024px) and (max-width: 1279px) { .hero__facts dd { font-size: 15px; white-space: nowrap; } }
+@media (min-width: 640px) and (max-width: 1023px) { .hero--name .hero__facts > div { grid-column: auto / span 6; } }
+h2, .t-h2 { line-height: 1.04; }
+h3, .t-h3 { letter-spacing: -0.02em; }
+.section-head > p, .lead, .t-lead { letter-spacing: -0.005em; }
+.btn { letter-spacing: -0.005em; }
+/* the name again, small, in the footer */
+.footer .nav__logo { font: 400 34px/1 var(--font-name); letter-spacing: -0.012em; gap: var(--s-3); }
 
 /* the bar carries no name (the hero sets it large): the first word stands on the left line, its padding outside it */
 @media (min-width: 1024px) { .nav__links { margin-left: calc(var(--s-3) * -1); } }
@@ -75,7 +97,7 @@
 .showcase__tab[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-accent) 45%, transparent), 0 0 24px -6px color-mix(in oklab, var(--p-accent) 55%, transparent); }
 .showcase__tab:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
 .showcase__tab:active { transform: scale(.97); }
-.showcase__count { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); padding: 2px 7px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.showcase__count { font: 500 10.5px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--muted); padding: 2px 7px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
 .showcase__tab[aria-pressed="true"] .showcase__count { color: var(--p-accent-ink); background: var(--p-accent); }
 
 .showcase__stage { --cf-h: clamp(300px, calc((100svh - 400px) / 1.14), 540px); --cf-w: calc(var(--cf-h) * 0.5625);
@@ -115,9 +137,9 @@
 .cf-card:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; }
 .cf-tag { position: absolute; top: var(--s-4); left: var(--s-4); z-index: 2; padding: 5px 10px; border-radius: 999px;
   background: rgba(5, 7, 10, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #e7ecf2;
-  font: 500 12px/1 var(--font-text); letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .cf-info { position: absolute; left: var(--s-5); right: var(--s-5); bottom: var(--s-5); z-index: 2; display: grid; gap: var(--s-2); text-align: left; }
-.cf-title { font: 500 clamp(18px, 1.6vw, 22px)/1.15 var(--font-display); letter-spacing: -0.01em; color: #fff; }
+.cf-title { font: 500 clamp(19px, 1.7vw, 24px)/1.1 var(--font-display); letter-spacing: -0.02em; color: #fff; }
 .cf-desc { font-size: 14px; line-height: 1.45; color: rgba(231, 236, 242, .82); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .cf-open { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s-1); font: 500 14px/1 var(--font-text); color: var(--p-accent);
   opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s var(--ease); }
@@ -132,7 +154,7 @@
 .cf-soon__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--p-accent);
   background: color-mix(in oklab, var(--p-accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-accent) 35%, transparent); }
 .cf-soon__icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.cf-soon__title { font: 500 24px/1.1 var(--font-display); color: var(--ink); }
+.cf-soon__title { font: 500 26px/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
 .cf-soon__line { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 22ch; }
 .cf-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--line); cursor: default; filter: none; }
 .cf-ghost::after { display: none; }
@@ -152,7 +174,7 @@
   transition: width .5s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
 .showcase__dot[aria-current="true"] { width: 28px; background: var(--p-accent); }
 .showcase__dot::before { content: ""; position: absolute; inset: -18px -3px; }
-.showcase__num { min-width: 64px; text-align: center; font: 500 13px/1 var(--font-text); font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .04em; }
+.showcase__num { min-width: 72px; text-align: center; font: 400 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .06em; }
 @media (prefers-reduced-motion: reduce) {
   .cf-card, .cf-card > img, .cf-open, .showcase__dot { transition-duration: .01ms; }
   .showcase__deck { animation: none; }

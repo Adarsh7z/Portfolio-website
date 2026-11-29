@@ -1,4 +1,5 @@
-/* The Clinic Desk case study is kept exactly as it was designed on the old site: this file rebuilds,
+/* The Clinic Desk case study keeps the layout it was designed with on the old site (its type now follows the
+   site's system: Merchant title and accents, Nohemi headings, Geist text, Geist Mono labels): this file rebuilds,
    inside .cd-host only, the base that section stood on (the old reset, tokens, body type, links and the
    shared helpers .section-heading, .hg, .pf-label and .fade-el), and undoes the design kit's element
    rules (headings, paragraphs) there. clinic-raw.css, the section's own CSS, loads after it. */
@@ -7,12 +8,12 @@
   --purple: #6f9bd4; --pink: #a7c4e8; --accent: #a7c4e8; --accent-glow: rgba(167, 196, 232, 0.15);
   --border: rgba(231, 236, 242, 0.13); --border-hover: rgba(124, 164, 216, 0.5);
   position: relative; background: var(--bg); color: var(--fg);
-  font-family: 'Kanit', sans-serif; font-size: 16px; line-height: normal; font-weight: 400;
+  font-family: var(--font-text); font-size: 16px; line-height: normal; font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 .cd-host :where(*, *::before, *::after) { box-sizing: border-box; margin: 0; padding: 0; }
 .cd-host :where(h1, h2, h3, h4) {
-  font-family: inherit; font-weight: bold; letter-spacing: normal; line-height: normal;
+  font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: normal;
   text-wrap: wrap; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;
 }
 .cd-host :where(h2) { font-size: 1.5em; }
@@ -30,11 +31,11 @@
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
 .cd-host .section-heading {
-  font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: -.02em; text-align: center;
-  font-size: clamp(2.5rem, 8vw, 120px); margin-bottom: 3rem; z-index: 10;
+  font-family: var(--font-name); font-weight: 400; text-transform: none; line-height: 1.05; letter-spacing: -0.012em; text-align: center;
+  font-size: clamp(3.5rem, 6vw + 2.5rem, 8rem); margin-bottom: 3rem; z-index: 10; padding-bottom: .04em;
 }
 .cd-host .pf-label {
-  font-size: .85rem; letter-spacing: 3px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--fg-muted); margin-bottom: .75rem; font-weight: 500;
 }
 .cd-host .fade-el {
