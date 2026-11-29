@@ -1,4 +1,4 @@
-import{n as e,r as t,t as n}from"./index-CTMbXhUC.js";var r=t(),i=e();function a(){let e=(0,r.useRef)(null);return(0,r.useEffect)(()=>{let t=e.current;if(!t)return;let r=!1,i=()=>{},a=()=>n(()=>import(`./three-lite-f7zXhCFH.js`).then(e=>{if(!r)try{i=l(e,t)}catch(e){console.warn(`hero field:`,e)}}),[],import.meta.url),o=setTimeout(()=>(window.requestIdleCallback||(e=>e()))(a,{timeout:1200}),120);return()=>{r=!0,clearTimeout(o),i()}},[]),(0,i.jsx)(`div`,{ref:e,className:`hero__field`,"aria-hidden":`true`})}var o=`
+import{n as e,r as t,t as n}from"./index-CPo-lRTm.js";var r=t(),i=e();function a(){let e=(0,r.useRef)(null);return(0,r.useEffect)(()=>{let t=e.current;if(!t)return;let r=!1,i=()=>{},a=()=>n(()=>import(`./three-lite-f7zXhCFH.js`).then(e=>{if(!r)try{i=l(e,t)}catch(e){console.warn(`hero field:`,e)}}),[],import.meta.url),o=setTimeout(()=>(window.requestIdleCallback||(e=>e()))(a,{timeout:1200}),120);return()=>{r=!0,clearTimeout(o),i()}},[]),(0,i.jsx)(`div`,{ref:e,className:`hero__field`,"aria-hidden":`true`})}var o=`
   uniform float uTime;
   uniform vec2 uMouse;
   uniform float uLift;

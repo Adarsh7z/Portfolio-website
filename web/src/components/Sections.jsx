@@ -199,7 +199,7 @@ export function Closing() {
               <a className="nav__logo" href="#top"><span className="mark" data-mark="dots" aria-hidden="true"></span>Adarsh Reddy</a>
               <p className="footer__lede">Marketing, SEO and content, and the websites they run on.</p>
             </div>
-            <div className="span-2 footer__col"><h3>Work</h3><ul><li><a href="#clinic-desk">Clinic Desk</a></li><li><a href="#work">Websites</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Work</h3><ul><li><a href="#clinic-desk">Clinic Desk</a></li><li><a href="#work">Portfolio showcase</a></li></ul></div>
             <div className="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Proof</h3><ul><li><a href="#certificates">Certificates</a></li><li><a href={RESUME} download>Résumé</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href={`mailto:${EMAIL}`}>Email</a></li></ul></div>
