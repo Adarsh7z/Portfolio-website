@@ -9,9 +9,8 @@
       "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#5b5b55" }
     },
     "typographyMeta": {
-      "name": { "displayName": "Name", "purpose": "Adarsh Reddy and Clinic Desk only." },
+      "name": { "displayName": "Name", "purpose": "Adarsh Reddy only." },
       "display": { "displayName": "Display", "purpose": "Section headings, uppercase, in rising lines." },
-      "statement": { "displayName": "Statement", "purpose": "The pinned about statement, scrubbed word by word." },
       "figure": { "displayName": "Figure", "purpose": "The grade figures, counting up once." },
       "label": { "displayName": "Label", "purpose": "Dates, field names, buttons, navigation." },
       "body": { "displayName": "Body", "purpose": "Reading text." }
@@ -84,7 +83,7 @@
   ],
   "narrative": {
     "northStar": "An ink-and-paper monograph",
-    "overview": "One warm-grey sheet with near-black ink. Absans uppercase carries every heading and label, Meshed Display Light the name and the figures, Geist the reading. No cards, no accent colour: hairlines, scale and space structure the page. The motion is the ink: a live fluid field behind the name and the close, an ink-edge turn in the work gallery, and three scroll moments (the statement, the programmes walk, the held gallery).",
+    "overview": "One warm-grey sheet with near-black ink. Absans uppercase carries every heading and label, Meshed Display Light the name and the figures, Geist the reading. No cards, no accent colour: hairlines, scale and space structure the page. The motion is the ink: a live fluid field behind the name and the close, an ink-edge turn in the work gallery, and two scroll moments (the programmes walk, the held gallery).",
     "keyCharacteristics": ["Light paper by default, dark switch", "Absans uppercase display, Meshed name", "Hairline rows, never cards", "WebGL ink field and ink-edge dissolve", "Three pinned scroll moments, all with still fallbacks"],
     "rules": [
       { "name": "One ink", "body": "No accent colour; colour comes only from photographs, screenshots and real icons.", "section": "colors" },

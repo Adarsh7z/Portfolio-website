@@ -91,7 +91,7 @@ const FS = {
 
 export function createInk(canvas, opts = {}) {
   const o = {
-    simRes: 128, dyeRes: 640, curl: 30, pressureIters: 18, velDiss: 0.75, dyeDiss: 0.11, force: 5200, radius: 0.2,
+    simRes: 128, dyeRes: 640, curl: 30, pressureIters: 18, velDiss: 1.1, dyeDiss: 0.62, force: 5200, radius: 0.07,
     ink: [0.07, 0.07, 0.07], strength: 1.05, drift: true, ...opts,
   }
   const params = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'low-power' }

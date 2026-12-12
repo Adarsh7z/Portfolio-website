@@ -75,6 +75,19 @@ const CUTS = [
 
 const TOOLS = ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Supabase · Postgres', 'Cloudflare Workers', 'ExcelJS', 'WhatsApp links', 'Git & GitHub', 'Claude Code']
 
+/* The relay diagram's icons: two Lucide glyphs (ISC) in ink, and the same Cloudflare and Supabase logo files the toolkit
+   uses, grey until the pointer comes over them, as in the toolkit. The marks belong to their owners and only name the
+   services the app really runs on. */
+const Line = ({ children }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+)
+const NET = [
+  { name: 'Clinic PC', icon: <Line><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8m-4-4v4" /></Line> },
+  { name: 'App', icon: <Line><rect width="20" height="16" x="2" y="4" rx="2" /><path d="M6 8h.01M10 8h.01M14 8h.01" /></Line> },
+  { name: 'My bridge', sub: 'Cloudflare Worker', icon: <img className="cl-net__logo cl-net__logo--wide" src="assets/icons/cloudflare.svg" alt="" width="36" height="16" loading="lazy" /> },
+  { name: 'Supabase', icon: <img className="cl-net__logo" src="assets/icons/supabase.svg" alt="" width="26" height="26" loading="lazy" /> },
+]
+
 /* ---------------------------------------------------------------- the pieces */
 function Shot({ k, open, className = '' }) {
   const s = SHOTS[k]
@@ -219,7 +232,7 @@ export default function ClinicDesk() {
     <section className="sec clinic" id="clinic-desk" ref={ref} aria-labelledby="cs-title">
       <div className="wrap">
         <header className="cl-intro">
-          <Rise id="cs-title" className="cl-title" lines={['Clinic Desk']} />
+          <Rise id="cs-title" className="display cl-title" lines={['Clinic Desk']} />
           <p className="lead cl-lead">
             The reception desk and doctor&rsquo;s dashboard for <strong>Dr. Anam&rsquo;s Dental Clinic</strong>, my father&rsquo;s new practice.
             I planned, designed, built, secured and launched it on my own, and it costs <strong>&#8377;0 a month</strong> to run.
@@ -318,7 +331,13 @@ export default function ClinicDesk() {
               <h4 className="cl-h4">Beat an internet provider&rsquo;s block</h4>
               <p>Halfway through, the app couldn&rsquo;t reach its database: some Indian internet providers block Supabase&rsquo;s addresses outright. I traced it to the provider, then built a small Cloudflare Worker that relays the traffic, so the clinic works on any connection.</p>
               <div className="cl-net" aria-hidden="true">
-                <ol>{['Clinic PC', 'App', 'My bridge', 'Supabase'].map((n) => <li key={n} className="label">{n}</li>)}</ol>
+                <ol>{NET.map((n) => (
+                  <li key={n.name}>
+                    <span className="cl-net__ic">{n.icon}</span>
+                    <span className="label">{n.name}</span>
+                    {n.sub && <span className="cl-net__sub">{n.sub}</span>}
+                  </li>
+                ))}</ol>
                 <p className="cl-net__no"><s>Clinic PC &rarr; Supabase directly</s> blocked by the provider</p>
               </div>
             </article>

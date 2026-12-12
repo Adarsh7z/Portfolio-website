@@ -4,7 +4,8 @@ import { Arrow } from './About.jsx'
 
 /* The portfolio showcase. On a wide screen with motion on, the section holds still while you scroll through the four
    sites: the text on the left changes, the screenshot on the right bleeds into the next one through ink, and the tab
-   bar fills as you go (a tab jumps to its site). Everywhere else it is a plain list, one site after another.
+   bar fills as you go (a tab jumps to its site).
+   Clicking the screenshot opens the site it shows, on the wide layout and in the list. Everywhere else it is a plain list, one site after another.
    To add work: add an entry to WORK with a 16:10 screenshot. */
 const WORK = [
   { key: 'clinic', title: 'Clinic Desk', role: 'Web app · Design and build', desc: "The reception desk and doctor's dashboard for my father's dental clinic, with a separate sign-in for each.",
@@ -105,7 +106,11 @@ export default function Showcase() {
                   <h3 className="wtext__title"><span className="rise__line"><span className="rise__in">{w.title}</span></span></h3>
                   <p className="label wtext__role">{w.role}</p>
                   <p className="wtext__desc">{w.desc}</p>
-                  <figure className="wtext__pic"><img src={w.img} width="1600" height="1000" alt={w.alt} loading="lazy" decoding="async" /></figure>
+                  <figure className="wtext__pic">
+                    <a href={w.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+                      <img src={w.img} width="1600" height="1000" alt={w.alt} loading="lazy" decoding="async" />
+                    </a>
+                  </figure>
                   <div className="pills">
                     <a className="pill" href={w.href} target="_blank" rel="noopener noreferrer">Visit the site<Arrow up /></a>
                     {w.more && <a className="pill pill--ghost" href={w.more}>Read the case study<Arrow /></a>}
@@ -113,13 +118,16 @@ export default function Showcase() {
                 </article>
               ))}
             </div>
-            <div className="work__frame" onPointerMove={onPointer} onPointerLeave={onPointer} data-cursor>
+            {/* the picture opens the site on show; the "Visit the site" link beside it is the keyboard's way there */}
+            <a className="work__frame" href={WORK[index].href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"
+              onPointerMove={onPointer} onPointerLeave={onPointer}>
               {WORK.map((w, i) => (
                 <img key={w.key} ref={(el) => { imgsRef.current[i] = el }} className={`work__img${i === index ? ' is-on' : ''}`}
                   src={w.img} width="1600" height="1000" alt="" aria-hidden="true" decoding="async" />
               ))}
               <canvas ref={canvasRef} className={`work__canvas${gl ? ' is-live' : ''}`} aria-hidden="true" />
-            </div>
+              <span className="label work__hint">Visit {WORK[index].title}<Arrow up /></span>
+            </a>
           </div>
           <div className="wtabs" role="group" aria-label="Jump to a project">
             {WORK.map((w, i) => (

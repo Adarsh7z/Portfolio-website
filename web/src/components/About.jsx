@@ -2,16 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN, INTRO_VIDEO } from '../lib/facts.js'
 import { addMotion, gsap, lockScroll } from '../lib/motion.js'
 
-const STATEMENT = "I'm a BBA graduate in Digital Technologies from Mahindra University. I study how marketing and data move a business, and then I build the websites that put it to work."
-
 export const Arrow = ({ up }) => (
   <svg className={`arrow${up ? ' arrow--up' : ''}`} viewBox="0 0 12 12" aria-hidden="true">
     {up ? <path d="M3 9l6-6M4 3h5v5" /> : <path d="M1.5 6h8.5M6.8 2.5 10.2 6l-3.4 3.5" />}
   </svg>
 )
 
-/* About, in three beats. A statement held on screen while its words darken one by one as you scroll; then "Hi, I'm
-   Adarsh." set large around his portrait, which develops from a pale print as it comes up the screen; then his own
+/* About, in two beats: "Hi, I'm Adarsh." set large around his portrait, which develops from a pale print as it comes up the screen; then his own
    words, his introduction video and the ways to reach him. */
 export default function About() {
   const ref = useRef(null)
@@ -23,12 +20,6 @@ export default function About() {
     const el = ref.current
     const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
-      const words = el.querySelectorAll('.statement__w')
-      gsap.fromTo(words, { opacity: 0.16 }, {
-        opacity: 1, ease: 'none', stagger: 0.5,
-        scrollTrigger: { trigger: '.statement', start: 'top top', end: '+=140%', scrub: 0.6, pin: true },
-      })
-      gsap.fromTo('.statement__bar i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top top', end: '+=140%', scrub: true } })
       gsap.fromTo('.hi__photo img', { filter: 'grayscale(1) contrast(0.45) brightness(1.55) blur(6px)', scale: 1.08 }, {
         filter: 'grayscale(1) contrast(1.05) brightness(1) blur(0px)', scale: 1, ease: 'none',
         scrollTrigger: { trigger: '.hi', start: 'top 85%', end: 'center 50%', scrub: true },
@@ -60,13 +51,6 @@ export default function About() {
 
   return (
     <section className="about" id="about" ref={ref} aria-labelledby="about-h">
-      <div className="statement">
-        <p className="statement__p">
-          {STATEMENT.split(' ').map((w, i) => <span key={i} className="statement__w">{w} </span>)}
-        </p>
-        <span className="statement__bar" aria-hidden="true"><i /></span>
-      </div>
-
       <div className="hi">
         <h2 id="about-h" className="hi__h">
           <span className="hi__l1">Hi, I'm</span>

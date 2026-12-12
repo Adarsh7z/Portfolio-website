@@ -31,7 +31,6 @@ export const Rise = ({ lines, as: Tag = 'h2', id, className = '' }) => (
 /* ------------------------------------------------------------------ grades and achievements */
 const MARKS = [
   { label: 'Degree CGPA', num: 7.97, dec: 2, of: '/10', line: 'BBA in Digital Technologies, Marketing & Entrepreneurship. Mahindra University, 2023 to 2026.' },
-  { label: 'Class XII, CBSE', num: 80.4, dec: 1, of: '%', line: 'Commerce and Informatics Practices. Sadhu Vaswani International School, 2023.' },
 ]
 
 export function Grades() {
@@ -60,7 +59,7 @@ export function Grades() {
       <div className="wrap">
         <div className="sec__head">
           <Rise id="grades-h" className="display" lines={['Grades and', 'achievements']} />
-          <p className="lead">My marks from university and school, and what I earned on two programmes abroad during my degree.</p>
+          <p className="lead">My marks from university, and what I earned on two programmes abroad during my degree.</p>
         </div>
         <dl className="figures">
           {MARKS.map((m) => (

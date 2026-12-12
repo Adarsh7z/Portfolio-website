@@ -25,12 +25,6 @@ typography:
     fontWeight: 400
     lineHeight: 0.9
     letterSpacing: "-0.03em"
-  statement:
-    fontFamily: "Absans, Geist, system-ui, sans-serif"
-    fontSize: "clamp(23px, 2.6vw, 40px)"
-    fontWeight: 400
-    lineHeight: 1.16
-    letterSpacing: "0em"
   figure:
     fontFamily: "Meshed Display, Georgia, serif"
     fontSize: "clamp(104px, 13.5vw, 230px)"
@@ -45,7 +39,7 @@ typography:
     letterSpacing: "0.12em"
   body:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "17.5px"
+    fontSize: "19px"
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: "0em"
@@ -84,7 +78,7 @@ components:
 
 An ink-and-paper monograph. The page is one warm-grey sheet with near-black ink: one uppercase grotesk (Absans) for every heading and label, Meshed Display Light for the name and the grade figures, Geist for reading. There are no cards and no tints beyond the paper's second shade; hairlines, scale and white space do the structuring.
 
-The motion is the ink. A live fluid field (WebGL stable fluids) sits behind the name in the hero and behind the close, stirred by the pointer. The work gallery turns from one site to the next through a noisy ink edge. Between them, three scroll moments carry the story: the about statement darkens word by word, the two programmes abroad walk sideways, and the portfolio showcase holds while its four sites turn. Everything else is still.
+The motion is the ink. A live fluid field (WebGL stable fluids) sits behind the name in the hero and behind the close, stirred by the pointer. The work gallery turns from one site to the next through a noisy ink edge. Between them, two scroll moments carry the story: the two programmes abroad walk sideways, and the portfolio showcase holds while its four sites turn (its picture opens the site on show). Everything else is still.
 
 Light is the default, picked for daytime reading by admissions staff; a Dark switch inverts paper and ink. A Motion switch stops every moving part and lays the pinned moments out as plain lists. The Clinic Desk case study uses the same paper, ink, rules and type as every other section; its app screenshots are the only other colour on the page.
 
@@ -106,20 +100,19 @@ Light is the default, picked for daytime reading by admissions staff; a Dark swi
 ## Typography
 
 ### Hierarchy
-- **Name**: Meshed Display Light, up to 300px, two lines, the second pushed to the right edge. Used for "Adarsh Reddy" and "Clinic Desk" only.
-- **Display**: Absans uppercase, 46 to 96px, tracking -0.03em, line-height 0.9. Section headings, set in two or three lines that rise once into view.
-- **Statement**: Absans uppercase, 23 to 40px, centred, words scrubbed from 16% to full ink.
+- **Name**: Meshed Display Light, up to 300px, two lines, the second pushed to the right edge. Used for "Adarsh Reddy" only.
+- **Display**: Absans uppercase, 46 to 96px, tracking -0.03em, line-height 0.9. Section headings, "Clinic Desk" included, set in one to three lines that rise once into view.
 - **Figures**: Meshed Display Light, up to 230px, tabular, counting up once.
 - **Item titles**: Absans uppercase, 16 to 42px (jobs, programmes, certificates, tools).
 - **Label**: Absans 12px uppercase, +0.12em. Dates, field names, button text, navigation.
-- **Body**: Geist 15.5 to 17.5px, line-height 1.6, measure under 60ch.
+- **Body**: Geist 16.5 to 19px (descriptions 17 to 17.5px, leads 18 to 21px), line-height 1.6, measure under 60ch. Geist Mono only in the Clinic Desk terminal and inline code.
 
 ### Named Rules
 - **No eyebrows.** A label never sits above a heading as decoration; labels name data (a date, a field).
 
 ## Layout
 
-A single column of full-width chapters on a gutter of 20 to 56px, content capped at 1440px. Section heads are a two-column split: the display heading left, a short lead bottom-right. Lists are hairline rows, never cards. Pinned moments: the statement (one screen plus 140%), the programmes track (sideways, about three screens), the showcase (one screen per site). Below 900px, or with Motion off, the pinned moments become stacked lists and the header becomes a fixed Menu pill that opens a full-screen menu.
+A single column of full-width chapters on a gutter of 20 to 56px, content capped at 1440px. Section heads are a two-column split: the display heading left, a short lead bottom-right. Lists are hairline rows, never cards. Pinned moments: the programmes track (sideways, about three screens), the showcase (one screen per site). Below 900px, or with Motion off, the pinned moments become stacked lists and the header becomes a fixed Menu pill that opens a full-screen menu.
 
 Breakpoints: 1100 (switch labels hide), 900 (stacking, pins off, certificate thumbnails inline), 520 (one-column pills, display at 10vw).
 
