@@ -123,7 +123,7 @@ export default function Showcase() {
               onPointerMove={onPointer} onPointerLeave={onPointer}>
               {WORK.map((w, i) => (
                 <img key={w.key} ref={(el) => { imgsRef.current[i] = el }} className={`work__img${i === index ? ' is-on' : ''}`}
-                  src={w.img} width="1600" height="1000" alt="" aria-hidden="true" decoding="async" />
+                  src={w.img} width="1600" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async" />
               ))}
               <canvas ref={canvasRef} className={`work__canvas${gl ? ' is-live' : ''}`} aria-hidden="true" />
               <span className="label work__hint">Visit {WORK[index].title}<Arrow up /></span>

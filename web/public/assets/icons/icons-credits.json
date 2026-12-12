@@ -12,6 +12,28 @@
     "markUrl": "https://antigravity.google"
   },
   {
+    "file": "canva.svg",
+    "icon": "devicon:canva",
+    "name": "Canva",
+    "kind": "colour",
+    "source": "api.iconify.design",
+    "author": "Devicon",
+    "licence": "MIT",
+    "url": "https://github.com/devicons/devicon",
+    "trademark": true
+  },
+  {
+    "file": "capcut.svg",
+    "icon": "thesvg-color:capcut",
+    "name": "CapCut",
+    "kind": "colour",
+    "source": "api.iconify.design",
+    "author": "theSVG",
+    "licence": "MIT",
+    "url": "https://github.com/glincker/thesvg",
+    "trademark": true
+  },
+  {
     "file": "claude-code.svg",
     "icon": "logos:claude-code",
     "name": "Claude Code",
@@ -24,6 +46,18 @@
     "markUrl": "https://claude.com/product/claude-code"
   },
   {
+    "file": "cloudflare-workers.svg",
+    "icon": "logos:cloudflare-workers-icon",
+    "name": "Cloudflare Workers",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://workers.cloudflare.com/"
+  },
+  {
     "file": "cloudflare.svg",
     "icon": "logos:cloudflare-icon",
     "name": "Cloudflare",
@@ -34,6 +68,17 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.cloudflare.com/"
+  },
+  {
+    "file": "filmora.svg",
+    "icon": "thesvg-color:wondershare-filmora",
+    "name": "Filmora",
+    "kind": "colour",
+    "source": "api.iconify.design",
+    "author": "theSVG",
+    "licence": "MIT",
+    "url": "https://github.com/glincker/thesvg",
+    "trademark": true
   },
   {
     "file": "github.svg",
@@ -120,6 +165,18 @@
     "markUrl": "https://vitejs.dev/"
   },
   {
+    "file": "whatsapp.svg",
+    "icon": "logos:whatsapp-icon",
+    "name": "WhatsApp",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.whatsapp.com/"
+  },
+  {
     "file": "wix.svg",
     "icon": "logos:wix",
     "name": "Wix",
@@ -141,38 +198,5 @@
     "licence": "MIT",
     "url": "https://github.com/vscode-icons/vscode-icons",
     "trademark": false
-  },
-  {
-    "file": "canva.svg",
-    "icon": "devicon:canva",
-    "name": "Canva",
-    "kind": "colour",
-    "source": "api.iconify.design",
-    "author": "Devicon",
-    "licence": "MIT",
-    "url": "https://github.com/devicons/devicon",
-    "trademark": true
-  },
-  {
-    "file": "capcut.svg",
-    "icon": "thesvg-color:capcut",
-    "name": "CapCut",
-    "kind": "colour",
-    "source": "api.iconify.design",
-    "author": "theSVG",
-    "licence": "MIT",
-    "url": "https://github.com/glincker/thesvg",
-    "trademark": true
-  },
-  {
-    "file": "filmora.svg",
-    "icon": "thesvg-color:wondershare-filmora",
-    "name": "Filmora",
-    "kind": "colour",
-    "source": "api.iconify.design",
-    "author": "theSVG",
-    "licence": "MIT",
-    "url": "https://github.com/glincker/thesvg",
-    "trademark": true
   }
 ]

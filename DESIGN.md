@@ -138,7 +138,8 @@ Square corners everywhere except the pill: buttons, the Menu control and the swi
 - 32 by 18px track in current colour, knob slides 14px; filled when on. Driven by `html[data-motion]` and `html[data-theme]`.
 
 ### Rows
-- Wins, tools, jobs, certificates and contact lines share one form: a hairline above, label-type meta, an Absans title. Job rows fill with Paper 2 from the bottom on hover; tool rows shift right and their icons take colour.
+- The capstone, tools, jobs, certificates and contact lines share one form: a hairline above, label-type meta, an Absans title. Job rows fill with Paper 2 from the bottom on hover; tool rows shift right and their icons take colour.
+- The final-year capstone is one closed row under the CGPA (title, a muted one-line summary, View with a plus). A click slides the project open (grid rows 0fr to 1fr, the plus turns to a minus); shut, the panel is inert. The Clinic Desk tools list carries the same grey-until-hover logos as the toolkit.
 
 ### Ink field (signature)
 - A WebGL fluid in ink colour over the paper, seeded with strokes on load, stirred by pointer movement, a drop on click, a drift splat when idle. Pauses off screen and with Motion off; a still blurred-blob fallback when WebGL is missing.

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { EMAIL, RESUME, CAPSTONE, LINKEDIN } from '../lib/facts.js'
+import { EMAIL, RESUME, LINKEDIN, CAFE_ADDA_APP, CAPSTONE_SLIDES, CAPSTONE_PPTX, CAPSTONE_REPORT } from '../lib/facts.js'
 import { addMotion, gsap, ScrollTrigger, themeNow } from '../lib/motion.js'
 import Ink from './Ink.jsx'
 import { Arrow } from './About.jsx'
@@ -59,7 +59,7 @@ export function Grades() {
       <div className="wrap">
         <div className="sec__head">
           <Rise id="grades-h" className="display" lines={['Grades and', 'achievements']} />
-          <p className="lead">My marks from university, and what I earned on two programmes abroad during my degree.</p>
+          <p className="lead">My degree marks, and the capstone project I finished in my final year.</p>
         </div>
         <dl className="figures">
           {MARKS.map((m) => (
@@ -70,15 +70,74 @@ export function Grades() {
             </div>
           ))}
         </dl>
-        <div className="grades__foot">
-          <ul className="wins">
-            <li><span className="wins__name">Top 20% of the NUS cohort</span><span className="wins__what">Letter of commendation, AI-Powered Business Analytics</span><span className="wins__when label">June 2025</span></li>
-            <li><span className="wins__name">Cornell University summer immersion</span><span className="wins__what">Business core and global leadership, under Prof. Neil Tarallo</span><span className="wins__when label">2024</span></li>
-          </ul>
-          <a className="pill grades__cap" href={CAPSTONE} download>Download my capstone (PDF, 22 MB)<Arrow /></a>
-        </div>
+        <Capstone />
       </div>
     </section>
+  )
+}
+
+/* The final-year capstone, a row under the CGPA that opens to show the project: what the team found at Cafe Adda and
+   what we built, beside the cover slide (it opens the slides) with the app on a phone. Closed, the panel is inert, so
+   nothing inside it takes focus. Nothing here loads a document until it is asked for: the
+   slides (1.6 MB) and the report (3.9 MB, its photos re-saved as JPEG) open as PDFs in the browser; the PowerPoint
+   downloads. */
+const CAP_LINKS = [
+  { label: 'Web app', text: 'Cafe Adda Buzzer System', href: CAFE_ADDA_APP, act: 'Open', open: true },
+  { label: 'Slides', text: '18 slides, PDF, 1.6 MB', href: CAPSTONE_SLIDES, act: 'View', open: true },
+  { label: 'PowerPoint', text: 'PPTX, 15.6 MB', href: CAPSTONE_PPTX, act: 'Download' },
+  { label: 'Report', text: 'Final report, PDF, 3.9 MB', href: CAPSTONE_REPORT, act: 'View', open: true },
+]
+function Capstone() {
+  const [open, setOpen] = useState(false)
+  const panelRef = useRef(null)
+  // the page grows or shrinks as the panel slides: once it settles, the pinned sections below measure again
+  useEffect(() => {
+    const el = panelRef.current
+    const done = (e) => { if (e.target === el) ScrollTrigger.refresh() }
+    el.addEventListener('transitionend', done)
+    return () => el.removeEventListener('transitionend', done)
+  }, [])
+  return (
+    <div className={`cap${open ? ' is-open' : ''}`}>
+      <h3 className="cap__h">
+        <button type="button" id="cap-btn" className="cap__toggle" aria-expanded={open} aria-controls="cap-panel" onClick={() => setOpen((v) => !v)}>
+          <span className="cap__name">Final year capstone project</span>
+          <span className="cap__what">Cafe Adda: a systems fix for a campus cafe, with Rushil and our team</span>
+          <span className="label cap__state">{open ? 'Hide' : 'View'}<i className="cap__plus" aria-hidden="true" /></span>
+        </button>
+      </h3>
+      <div id="cap-panel" className="cap__panel" ref={panelRef} role="region" aria-labelledby="cap-btn" inert={!open}>
+        <div className="cap__inner">
+          <div className="cap__body">
+            <div className="cap__text">
+              <p>Students rated the food 4.29 out of 5 and the wait 2.66, and more than half of the 93 we surveyed said the queue had made them late for class. So we left the food alone and fixed the service.</p>
+              <p>We set up a single-file queue with cones and chains, put up signs for the queue and litter rules, and built the Cafe Adda Buzzer System: a web app that buzzes a student&rsquo;s phone when their token is ready, so nobody has to wait at the counter. We priced it for the cafe at &#8377;6,000, plus &#8377;1,500 a year.</p>
+              <ul className="reach cap__links">
+                {CAP_LINKS.map((l) => {
+                  const go = l.open ? { target: '_blank', rel: 'noopener noreferrer' } : { download: true }
+                  return (
+                    <li key={l.label}>
+                      <span className="label">{l.label}</span>
+                      <a className="reach__v" href={l.href} {...go}>{l.text}</a>
+                      <a className="pill pill--sm" href={l.href} {...go} tabIndex={-1} aria-hidden="true">{l.act}{l.open && <Arrow up />}</a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+            <figure className="cap__stage">
+              <a className="cap__cover" href={CAPSTONE_SLIDES} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                <img src="media/capstone/cafe-adda-cover.webp" srcSet="media/capstone/cafe-adda-cover-800.webp 800w, media/capstone/cafe-adda-cover.webp 1600w"
+                  sizes="(max-width: 899px) 92vw, 52vw" width="1600" height="900" alt="" loading="lazy" decoding="async" />
+                <span className="label cap__hint">View the slides<Arrow up /></span>
+              </a>
+              <img className="cap__phone" src="media/capstone/cafe-adda-buzzer.webp" width="480" height="800" loading="lazy" decoding="async"
+                alt="The Cafe Adda Buzzer System on a phone: enter your token number, then Track Order" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -121,7 +180,7 @@ export function Programmes() {
       el.classList.add('is-sideways')
       const tween = gsap.to(track, {
         x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + dist(), pin: true, pinType: 'transform', scrub: 0.8, invalidateOnRefresh: true },
       })
       el.querySelectorAll('.prog__ph img').forEach((img) => {
         gsap.fromTo(img, { scale: 1.12, xPercent: -4 }, { scale: 1, xPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.prog__ph'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
@@ -328,11 +387,6 @@ export function Contact() {
             <span className="label">Résumé</span>
             <a className="reach__v" href={RESUME} download>PDF</a>
             <a className="pill pill--sm" href={RESUME} download tabIndex={-1} aria-hidden="true">Download</a>
-          </li>
-          <li>
-            <span className="label">Capstone</span>
-            <a className="reach__v" href={CAPSTONE} download>PDF, 22 MB</a>
-            <a className="pill pill--sm" href={CAPSTONE} download tabIndex={-1} aria-hidden="true">Download</a>
           </li>
         </ul>
         <div className="contact__foot label">

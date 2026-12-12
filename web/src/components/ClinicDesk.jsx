@@ -73,7 +73,12 @@ const CUTS = [
   ['Login that took any password', 'Real role-checked logins'],
 ]
 
-const TOOLS = ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite', 'Supabase · Postgres', 'Cloudflare Workers', 'ExcelJS', 'WhatsApp links', 'Git & GitHub', 'Claude Code']
+// each tool with its real logo (assets/icons), grey until the row is hovered, as in the toolkit; ic-ink marks a black logo
+const TOOLS = [
+  ['react.svg', 'React 19'], ['typescript.svg', 'TypeScript'], ['tailwindcss.svg', 'Tailwind CSS'], ['vitejs.svg', 'Vite'],
+  ['supabase.svg', 'Supabase · Postgres'], ['cloudflare-workers.svg', 'Cloudflare Workers'], ['xlsx.svg', 'ExcelJS'],
+  ['whatsapp.svg', 'WhatsApp links'], ['github.svg', 'Git & GitHub', 'ic-ink'], ['claude-code.svg', 'Claude Code'],
+]
 
 /* The relay diagram's icons: two Lucide glyphs (ISC) in ink, and the same Cloudflare and Supabase logo files the toolkit
    uses, grey until the pointer comes over them, as in the toolkit. The marks belong to their owners and only name the
@@ -408,7 +413,9 @@ export default function ClinicDesk() {
             </ol>
             <div className="cl-tools">
               <h4 className="cl-h4">Tools I used</h4>
-              <ul>{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+              <ul>{TOOLS.map(([f, name, cls]) => (
+                <li key={name}><img className={`cl-tools__ic ${cls || ''}`} src={`assets/icons/${f}`} alt="" width="20" height="20" loading="lazy" decoding="async" />{name}</li>
+              ))}</ul>
             </div>
           </div>
           <div className="pills cl-cta">
