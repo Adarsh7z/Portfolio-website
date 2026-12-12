@@ -1,32 +1,23 @@
 import { useEffect } from 'react'
+import Loader from './components/Loader.jsx'
+import Cursor from './components/Cursor.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
-import ClinicDesk from './components/ClinicDesk.jsx'
 import Showcase from './components/Showcase.jsx'
-import { Grades, Programmes, Toolkit, Experience, Certificates, Closing } from './components/Sections.jsx'
-
-/* The design kit's behaviour (the phone nav sheet, the hero's entrance, hover motion, the photo-chapters moment,
-   the peek list) loads once React has put the page in place, from the kit's own files in assets/, in order. */
-function useKit() {
-  useEffect(() => {
-    if (window.__kitLoaded) return
-    window.__kitLoaded = true
-    const url = (p) => new URL(p, document.baseURI).href
-    ;(async () => {
-      for (const p of ['assets/system.js', 'assets/motion/motion.js', 'assets/layout/layout.js']) {
-        try { await import(/* @vite-ignore */ url(p)) } catch (e) { console.warn('kit:', p, e) }
-      }
-    })()
-  }, [])
-}
+import ClinicDesk from './components/ClinicDesk.jsx'
+import { Grades, Programmes, Toolkit, Experience, Certificates, Contact } from './components/Sections.jsx'
+import { startMotion } from './lib/motion.js'
 
 export default function App() {
-  useKit()
+  // children register their scroll motion first (their effects run before this one), then it starts in page order
+  useEffect(() => { startMotion() }, [])
   return (
     <>
+      <Loader />
+      <Cursor />
       <Nav />
-      <main id="top">
+      <main id="main">
         <Hero />
         <About />
         <Grades />
@@ -37,7 +28,7 @@ export default function App() {
         <Showcase />
         <ClinicDesk />
       </main>
-      <Closing />
+      <Contact />
     </>
   )
 }

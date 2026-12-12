@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<html lang="en" data-type="service">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adarsh Reddy: growth marketer and web builder in Hyderabad</title>
-<meta name="description" content="BBA in Digital Technologies from Mahindra University, 2026, with a CGPA of 7.97. Programmes at Cornell and NUS, six certificates, and the websites I build.">
+<title>Adarsh Reddy: BBA in Digital Technologies, Mahindra University, 2026</title>
+<meta name="description" content="Adarsh Reddy's portfolio: a CGPA of 7.97 in a BBA in Digital Technologies from Mahindra University, programmes at Cornell and NUS, six certificates and the websites he builds.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Adarsh Reddy: growth marketer and web builder in Hyderabad">
+<meta property="og:title" content="Adarsh Reddy: BBA in Digital Technologies, Mahindra University, 2026">
 <meta property="og:description" content="My grades, programmes at Cornell and NUS, six certificates and the websites I build, including Clinic Desk for a dental clinic.">
 <meta property="og:url" content="https://portfolio-website-854.pages.dev/">
 <meta property="og:image" content="https://portfolio-website-854.pages.dev/share.jpg">
@@ -15,61 +15,43 @@
 <link rel="canonical" href="https://portfolio-website-854.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b0e13">
+<meta name="theme-color" content="#e9e9e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<!-- the name face and the heading face are self-hosted (public/fonts, see LICENSES.md); the two seen first load early -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<!-- self-hosted faces (public/fonts, see LICENSES.md); the two the first screen needs load early -->
 <link rel="preload" href="./fonts/MeshedDisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/Nohemi-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/Absans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <!-- the Clinic Desk case study's icon font -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-<link rel="stylesheet" href="./assets/system.css">
-<link rel="stylesheet" href="./assets/ui/cards.css">
-<link rel="stylesheet" href="./assets/motion/motion.css">
-<link rel="stylesheet" href="./assets/layout/layout.css">
-<link rel="stylesheet" href="./assets/icons/icon.css">
-<!-- keep this <style> after the links: layout.css resets --ly-scale -->
 <style>
-/* the type system: Meshed Display Light is the signature face (the name, the Clinic Desk title); Merchant Light the
-   emphasised half of a case-study heading (each file covers a range of weights, so nothing is faux-bolded);
-   Nohemi the headings; Geist the reading text; Geist Mono the small capital labels. */
-@font-face { font-family: "Nohemi"; src: url("./fonts/Nohemi-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Nohemi"; src: url("./fonts/Nohemi-Medium.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: "Absans"; src: url("./fonts/Absans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Meshed Display"; src: url("./fonts/MeshedDisplay-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Merchant"; src: url("./fonts/Merchant-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root {
-  color-scheme: dark;
-  --p-bg: #0b0e13; --p-surface: #131922; --p-ink: #e7ecf2; --p-muted: #8f9aaa;
-  --p-accent: #a7c4e8; --p-accent-ink: #0b0e13; --p-action: #a7c4e8; --p-action-ink: #0b0e13;
-  --p-inv-bg: #05070a; --p-inv-surface: #10151c; --p-inv-ink: #e7ecf2; --p-inv-muted: #808b9b;
-  --p-inv-accent: #a7c4e8; --p-inv-accent-ink: #05070a; --p-inv-action: #a7c4e8; --p-inv-action-ink: #05070a;
-  --font-name: "Meshed Display", Georgia, serif;
-  --font-display: "Nohemi", "Geist", system-ui, sans-serif;
-  --font-text: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-accent: "Merchant", Georgia, serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-tracking-xl: -0.03em;
-}
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="./assets/moments/moments.js">
-<link rel="modulepreload" href="./assets/moments/lib.js">
-<link rel="modulepreload" href="./assets/moments/photo-chapters/moment.js">
+<!-- theme and motion settle before the first paint: a saved choice wins, then the system setting -->
+<script>
+(function () {
+  var h = document.documentElement, t = null, m = null
+  try { t = localStorage.getItem('ar-theme'); m = localStorage.getItem('ar-motion') } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  if (!m) m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
+  h.dataset.theme = t
+  h.dataset.motion = m
+  h.classList.add('js')
+  try { if (!sessionStorage.getItem('ar-seen') && m === 'on' && !navigator.webdriver) h.classList.add('is-loading') } catch (e) {}
+})()
+</script>
 </head>
 <body>
-<!-- type: service (a person who is hired; site-kind other)
-     deal: hero statement (a Three.js dot field as its ground), nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs, buttons block, mark dots, grounds none
-     palette night-steel (the client asked for a dark ground, after his old site and the sample: near-black with a cool steel-blue accent), type: Meshed Display Light (the name, the Clinic Desk title), Merchant Light (case-study accents), Nohemi (headings), Geist (text), Geist Mono (labels), from the client's own font files
-     moments: photo-chapters (#programmes)
-     effect: one Three.js globe (#grades), asked for by the client -->
+<!-- type: service (a person who is hired; site-kind other). The look is pinned by the client to a reference site's
+     flow: light paper and ink first with a dark switch, large uppercase type, smooth scroll and scroll-driven moments.
+     Moments: the word-by-word statement (#about), the sideways programmes (#programmes), the pinned work gallery (#work).
+     Effects: the WebGL ink field (hero and contact) and the globe (#grades), both asked for by the client. -->
 <div id="root"></div>
 <noscript><p style="padding:24px">This portfolio needs JavaScript. Email anamadarshreddy@gmail.com or download the résumé at docs/Adarsh-Reddy-Resume.pdf.</p></noscript>
 <script type="module" src="/src/main.jsx"></script>

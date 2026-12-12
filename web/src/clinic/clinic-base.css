@@ -1,5 +1,5 @@
 /* The Clinic Desk case study keeps the layout it was designed with on the old site (its type now follows the
-   site's system: Meshed Display title, Merchant accents, Nohemi headings, Geist text, Geist Mono labels): this file rebuilds,
+   site's system: Meshed Display title, Merchant accents, Absans headings, Geist text, Geist Mono labels): this file rebuilds,
    inside .cd-host only, the base that section stood on (the old reset, tokens, body type, links and the
    shared helpers .section-heading, .hg, .pf-label and .fade-el), and undoes the design kit's element
    rules (headings, paragraphs) there. clinic-raw.css, the section's own CSS, loads after it. */

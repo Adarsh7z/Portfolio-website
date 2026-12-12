@@ -3,6 +3,7 @@ import clinicHtml from '../clinic/clinic.html?raw'
 import lightboxHtml from '../clinic/lightbox.html?raw'
 import '../clinic/clinic-base.css'
 import '../clinic/clinic-raw.css'
+import '../clinic/clinic-theme.css'
 
 /* The featured case study, kept exactly as it was built for the old site: the same markup, the same CSS
    (scoped to .cd-host) and the same behaviour (fade-ins, count-ups, the build-steps rail, the lightbox).

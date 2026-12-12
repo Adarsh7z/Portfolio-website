@@ -70,9 +70,10 @@ function mount(THREE, flat, host, labels, reduced, api) {
     return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta))
   }
 
-  const ink = new THREE.Color(css('--p-inv-ink', '#c3d7e5'))
-  const accent = new THREE.Color('#ffffff')
-    const sphereCol = new THREE.Color(css('--p-inv-surface', '#1e1f20'))
+  // ink on paper, read from the page's theme (the component remounts when the theme changes)
+  const ink = new THREE.Color(css('--g-dots', '#5d5d57'))
+  const accent = new THREE.Color(css('--ink', '#121211'))
+  const sphereCol = new THREE.Color(css('--g-sphere', '#dfdfd9'))
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
@@ -105,7 +106,7 @@ function mount(THREE, flat, host, labels, reduced, api) {
   const dotMat = new THREE.ShaderMaterial({
     uniforms: { uColor: { value: ink }, uSize: { value: 2.6 * dpr } },
     vertexShader: 'uniform float uSize; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = uSize; gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColor; void main(){ vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard; float a = smoothstep(0.5, 0.36, d); gl_FragColor = vec4(uColor, 0.55 * a); }',
+    fragmentShader: 'uniform vec3 uColor; void main(){ vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard; float a = smoothstep(0.5, 0.36, d); gl_FragColor = vec4(uColor, 0.8 * a); }',
     transparent: true, depthWrite: false,
   })
   globe.add(new THREE.Points(dotGeo, dotMat))

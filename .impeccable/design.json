@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:10:00+05:30",
+  "title": "Design System: Adarsh Reddy, portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#e9e9e5", "tonalRamp": ["#1f1f1d", "#3a3a37", "#5b5b55", "#8a8a83", "#b6b6af", "#deded8", "#e9e9e5", "#f4f4f1"] },
+      "ink": { "role": "primary", "displayName": "Ink", "canonical": "#121211", "tonalRamp": ["#121211", "#2b2b28", "#45453f", "#5b5b55", "#7a7a73", "#9d9d95", "#c4c4bd", "#ecece6"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#5b5b55" },
+      "graphite": { "role": "neutral", "displayName": "Graphite (Clinic Desk chapter)", "canonical": "#141413" }
+    },
+    "typographyMeta": {
+      "name": { "displayName": "Name", "purpose": "Adarsh Reddy and Clinic Desk only." },
+      "display": { "displayName": "Display", "purpose": "Section headings, uppercase, in rising lines." },
+      "statement": { "displayName": "Statement", "purpose": "The pinned about statement, scrubbed word by word." },
+      "figure": { "displayName": "Figure", "purpose": "The grade figures, counting up once." },
+      "label": { "displayName": "Label", "purpose": "Dates, field names, buttons, navigation." },
+      "body": { "displayName": "Body", "purpose": "Reading text." }
+    },
+    "shadows": [
+      { "name": "menu-lift", "value": "0 0 0 1px rgba(18,18,17,.16), 0 10px 30px rgba(0,0,0,.08)", "purpose": "The fixed Menu pill over the page." },
+      { "name": "paper-lift", "value": "0 18px 40px rgba(0,0,0,.14)", "purpose": "Certificate images in their frame." }
+    ],
+    "motion": [
+      { "name": "expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Rolls, rises, pills, underlines." },
+      { "name": "swing", "value": "cubic-bezier(0.76, 0, 0.24, 1)", "purpose": "The loader lifting away." },
+      { "name": "smooth-scroll", "value": "Lenis lerp 0.11 on the GSAP ticker", "purpose": "Page scroll with Motion on." },
+      { "name": "dissolve", "value": "1100ms cubic ease-out", "purpose": "Work frame turning through an ink edge." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "520px" },
+      { "name": "stack", "value": "900px" },
+      { "name": "compact-head", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pill",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Default action: hairline outline that fills with ink on hover.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Visit the site <svg class=\"ds-arrow\" viewBox=\"0 0 12 12\"><path d=\"M3 9 9 3M4 3h5v5\"/></svg></a>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:0 22px;border:1px solid rgba(18,18,17,.34);border-radius:999px;color:#121211;font:400 12px/1 Absans,Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .45s cubic-bezier(.16,1,.3,1),color .45s cubic-bezier(.16,1,.3,1),transform .18s}.ds-pill:hover,.ds-pill:focus-visible{background:#121211;color:#e9e9e5;border-color:#121211}.ds-pill:active{transform:scale(.965)}.ds-pill:focus-visible{outline:2px solid #121211;outline-offset:3px}.ds-arrow{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-pill:hover .ds-arrow{transform:translate(2px,-2px)}"
+    },
+    {
+      "name": "Pill solid",
+      "kind": "button",
+      "refersTo": "pill-solid",
+      "description": "The one strong action in a group.",
+      "html": "<button class=\"ds-pill-solid\" type=\"button\">Watch my introduction</button>",
+      "css": ".ds-pill-solid{min-height:46px;padding:0 22px;border:1px solid #121211;border-radius:999px;background:#121211;color:#e9e9e5;font:400 12px/1 Absans,Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .45s cubic-bezier(.16,1,.3,1),color .45s,transform .18s}.ds-pill-solid:hover,.ds-pill-solid:focus-visible{background:transparent;color:#121211}.ds-pill-solid:active{transform:scale(.965)}"
+    },
+    {
+      "name": "Letter-roll link",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Header link whose letters roll up in sequence on hover.",
+      "html": "<a class=\"ds-roll\" href=\"#\"><span class=\"ds-a\"><i style=\"--i:0\">W</i><i style=\"--i:1\">o</i><i style=\"--i:2\">r</i><i style=\"--i:3\">k</i></span><span class=\"ds-b\" aria-hidden=\"true\"><i style=\"--i:0\">W</i><i style=\"--i:1\">o</i><i style=\"--i:2\">r</i><i style=\"--i:3\">k</i></span></a>",
+      "css": ".ds-roll{position:relative;display:inline-flex;overflow:hidden;color:#121211;text-decoration:none;font:400 12px/1.2 Absans,Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase}.ds-a,.ds-b{display:flex}.ds-b{position:absolute;left:0;top:0}.ds-roll i{font-style:normal;display:inline-block;transition:transform .55s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*16ms)}.ds-b i{transform:translateY(110%)}.ds-roll:hover .ds-a i,.ds-roll:focus-visible .ds-a i{transform:translateY(-110%)}.ds-roll:hover .ds-b i,.ds-roll:focus-visible .ds-b i{transform:none}"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "refersTo": "switch",
+      "description": "Motion and Dark toggles.",
+      "html": "<button class=\"ds-sw\" role=\"switch\" aria-checked=\"true\">Motion <span class=\"ds-track\"><span class=\"ds-knob\"></span></span></button>",
+      "css": ".ds-sw{display:inline-flex;align-items:center;gap:9px;min-height:44px;border:0;background:none;color:#121211;cursor:pointer;font:400 12px/1 Absans,Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase}.ds-track{position:relative;width:32px;height:18px;border:1.2px solid currentColor;border-radius:99px}.ds-knob{position:absolute;top:2.5px;left:2.5px;width:10.5px;height:10.5px;border-radius:50%;background:currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-sw[aria-checked=true] .ds-track{background:currentColor}.ds-sw[aria-checked=true] .ds-knob{transform:translateX(14px);background:#e9e9e5}"
+    },
+    {
+      "name": "Job row",
+      "kind": "card",
+      "refersTo": "row",
+      "description": "Hairline row: date, role and organisation, what was done; fills from below on hover.",
+      "html": "<div class=\"ds-job\"><span class=\"ds-when\">Sep 2025 to May 2026</span><div><h3 class=\"ds-role\">Logistics lead</h3><p class=\"ds-org\">Vocalyx Podcast Club</p></div><p class=\"ds-what\">Ran logistics for the club and hosted episodes.</p></div>",
+      "css": ".ds-job{position:relative;isolation:isolate;display:grid;grid-template-columns:140px 1fr 1fr;gap:14px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(18,18,17,.16)}.ds-job::before{content:'';position:absolute;inset:0;z-index:-1;background:#deded8;transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-job:hover::before{transform:none}.ds-when{font:400 12px/1.45 Absans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b5b55}.ds-role{margin:0;font:400 30px/1 Absans,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#121211}.ds-org{margin:8px 0 0;font:15px/1.5 Geist,sans-serif;color:#5b5b55}.ds-what{margin:0;font:15.5px/1.6 Geist,sans-serif;color:#2b2b28}"
+    },
+    {
+      "name": "Grade figure",
+      "kind": "custom",
+      "refersTo": "figure",
+      "description": "A ruled figure: label, Meshed numeral, scale, one line of context.",
+      "html": "<div class=\"ds-fig\"><span class=\"ds-l\">Degree CGPA</span><span class=\"ds-n\">7.97<small>/10</small></span><p>BBA in Digital Technologies, 2023 to 2026.</p></div>",
+      "css": ".ds-fig{display:grid;gap:12px;padding-top:20px;border-top:1px solid #121211}.ds-l{font:400 12px/1.45 Absans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b5b55}.ds-n{font:300 140px/.8 'Meshed Display',Georgia,serif;letter-spacing:-.025em;color:#121211}.ds-n small{font:400 28px/1 Absans,sans-serif;color:#5b5b55;margin-left:.1em}.ds-fig p{margin:0;font:15px/1.55 Geist,sans-serif;color:#5b5b55}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An ink-and-paper monograph",
+    "overview": "One warm-grey sheet with near-black ink. Absans uppercase carries every heading and label, Meshed Display Light the name and the figures, Geist the reading. No cards, no accent colour: hairlines, scale and space structure the page. The motion is the ink: a live fluid field behind the name and the close, an ink-edge turn in the work gallery, and three scroll moments (the statement, the programmes walk, the held gallery).",
+    "keyCharacteristics": ["Light paper by default, dark switch", "Absans uppercase display, Meshed name", "Hairline rows, never cards", "WebGL ink field and ink-edge dissolve", "Three pinned scroll moments, all with still fallbacks"],
+    "rules": [
+      { "name": "One ink", "body": "No accent colour; colour comes only from photographs, screenshots and real icons.", "section": "colors" },
+      { "name": "No eyebrows", "body": "Labels name data; none sits above a heading as decoration.", "section": "typography" },
+      { "name": "Still under Motion off", "body": "Every moving part has a still state and every pinned moment a stacked layout.", "section": "elevation" }
+    ],
+    "dos": ["Do keep headings Absans uppercase and reading text Geist.", "Do let hairlines and scale carry structure.", "Do give every moving part a still state."],
+    "donts": ["Don't add cards, tinted panels or an accent colour.", "Don't put a label above a heading.", "Don't use Meshed outside the name, the Clinic Desk title and the figures."]
+  }
+}

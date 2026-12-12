@@ -1,44 +1,165 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { EMAIL, RESUME, CAPSTONE, LINKEDIN } from '../lib/facts.js'
+import { addMotion, gsap, ScrollTrigger, themeNow } from '../lib/motion.js'
+import Ink from './Ink.jsx'
+import { Arrow } from './About.jsx'
 
 const Globe = lazy(() => import('./Globe.jsx'))
 
-const Arrow = () => (
-  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+/* Section headings rise out of a mask the first time they reach the screen (motion on only; they are in place by
+   default). Used by every section below. */
+function useHeadRise(ref) {
+  useEffect(() => addMotion(() => {
+    const el = ref.current
+    const ctx = gsap.context(() => {
+      el.querySelectorAll('.rise').forEach((h) => {
+        gsap.from(h.querySelectorAll('.rise__in'), {
+          yPercent: 108, duration: 1.1, ease: 'expo.out', stagger: 0.07,
+          scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+        })
+      })
+    }, el)
+    return () => ctx.revert()
+  }), [ref])
+}
+const Rise = ({ lines, as: Tag = 'h2', id, className = '' }) => (
+  <Tag id={id} className={`rise ${className}`}>
+    {lines.map((l, i) => <span key={i} className="rise__line"><span className="rise__in">{l}</span></span>)}
+  </Tag>
 )
 
-/* ------------------------------------------------------------------ the two programmes abroad (photo-chapters) */
-export function Programmes() {
+/* ------------------------------------------------------------------ grades and achievements */
+const MARKS = [
+  { label: 'Degree CGPA', num: 7.97, dec: 2, of: '/10', line: 'BBA in Digital Technologies, Marketing & Entrepreneurship. Mahindra University, 2023 to 2026.' },
+  { label: 'Class XII, CBSE', num: 80.4, dec: 1, of: '%', line: 'Commerce and Informatics Practices. Sadhu Vaswani International School, 2023.' },
+]
+
+export function Grades() {
+  const ref = useRef(null)
+  useHeadRise(ref)
+  useEffect(() => addMotion(() => {
+    const el = ref.current
+    const ctx = gsap.context(() => {
+      el.querySelectorAll('[data-count]').forEach((n) => {
+        const to = parseFloat(n.dataset.count), dec = +n.dataset.dec
+        const o = { v: 0 }
+        gsap.to(o, {
+          v: to, duration: 1.8, ease: 'expo.out',
+          onUpdate: () => { n.textContent = o.v.toFixed(dec) },
+          onComplete: () => { n.textContent = to.toFixed(dec) },
+          scrollTrigger: { trigger: n, start: 'top 85%', once: true },
+        })
+      })
+      gsap.from('.fig', { '--rule': 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.figures', start: 'top 85%', once: true } })
+    }, el)
+    return () => { ctx.revert(); el.querySelectorAll('[data-count]').forEach((n) => { n.textContent = parseFloat(n.dataset.count).toFixed(+n.dataset.dec) }) }
+  }), [])
+
   return (
-    <section className="section" id="programmes" data-moment="photo-chapters" aria-labelledby="programmes-h">
-      <div className="wrap mo-ph">
-        <div className="mo-ph__head">
-          <h2 id="programmes-h">Two summer programmes abroad</h2>
-          <p>Cornell University in 2024 and the National University of Singapore in 2025, both taken alongside my degree.</p>
+    <section className="sec grades" id="grades" ref={ref} aria-labelledby="grades-h">
+      <div className="wrap">
+        <div className="sec__head">
+          <Rise id="grades-h" className="display" lines={['Grades and', 'achievements']} />
+          <p className="lead">My marks from university and school, and what I earned on two programmes abroad during my degree.</p>
         </div>
-        <ol className="mo-ph__list">
-          <li className="mo-ph__ch">
-            <figure className="mo-ph__pic"><img src="media/cornell-lecture-hall.webp" alt="A Cornell lecture hall set for class, with a name card and a Cornell water bottle at every seat" width="1280" height="960" loading="lazy" /></figure>
-            <h3>Cornell University, June to July 2024</h3>
-            <p>In Ithaca, New York: the business core and global leadership course, taught by Prof. Neil Tarallo.</p>
-          </li>
-          <li className="mo-ph__ch">
-            <figure className="mo-ph__pic"><img src="media/nus-school-of-computing.webp" alt="Five students in suits beside the NUS School of Computing sign in Singapore" width="1600" height="1200" loading="lazy" /></figure>
-            <h3>NUS School of Computing, June 2025</h3>
-            <p>Eleven days in Singapore, 9 to 19 June: AI-Powered Business Analytics at the intermediate level.</p>
-          </li>
-          <li className="mo-ph__ch">
-            <figure className="mo-ph__pic"><img src="media/nus-cohort.webp" alt="A project team and two faculty members in front of a slide titled Unlocking Airbnb's Revenue Potential" width="1600" height="1200" loading="lazy" /></figure>
-            <h3>Top 20% of the NUS cohort</h3>
-            <p>Our final project was a data-driven pricing plan for Airbnb, and I left with a letter of commendation for a top 20% finish.</p>
-          </li>
-        </ol>
+        <dl className="figures">
+          {MARKS.map((m) => (
+            <div className="fig" key={m.label}>
+              <dt className="label">{m.label}</dt>
+              <dd className="fig__n"><span data-count={m.num} data-dec={m.dec}>{m.num.toFixed(m.dec)}</span><small>{m.of}</small></dd>
+              <dd className="fig__line">{m.line}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grades__foot">
+          <ul className="wins">
+            <li><span className="wins__name">Top 20% of the NUS cohort</span><span className="wins__what">Letter of commendation, AI-Powered Business Analytics</span><span className="wins__when label">June 2025</span></li>
+            <li><span className="wins__name">Cornell University summer immersion</span><span className="wins__what">Business core and global leadership, under Prof. Neil Tarallo</span><span className="wins__when label">2024</span></li>
+          </ul>
+          <a className="pill grades__cap" href={CAPSTONE} download>Download my capstone (PDF, 22 MB)<Arrow /></a>
+        </div>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------------ toolkit: tools and applications, apart */
+/* ------------------------------------------------------------------ the two programmes abroad, walked sideways */
+const TRIPS = [
+  { src: 'media/cornell-lecture-hall.webp', w: 1280, h: 960, alt: 'A Cornell lecture hall set for class, with a name card and a Cornell water bottle at every seat',
+    title: 'Cornell University', when: 'June to July 2024 · Ithaca, New York', text: 'The business core and global leadership course, taught by Prof. Neil Tarallo.' },
+  { src: 'media/nus-school-of-computing.webp', w: 1600, h: 1200, alt: 'Five students in suits beside the NUS School of Computing sign in Singapore',
+    title: 'NUS School of Computing', when: '9 to 19 June 2025 · Singapore', text: 'Eleven days of AI-Powered Business Analytics at the intermediate level.' },
+  { src: 'media/nus-cohort.webp', w: 1600, h: 1200, alt: "A project team and two faculty members in front of a slide titled Unlocking Airbnb's Revenue Potential",
+    title: 'Top 20% of the cohort', when: 'NUS final project · June 2025', text: 'A data-driven pricing plan for Airbnb, and a letter of commendation for a top 20% finish.' },
+]
+
+export function Programmes() {
+  const ref = useRef(null)
+  const globeRef = useRef(null)
+  const [near, setNear] = useState(false)
+  const [theme, setThemeKey] = useState('light')
+  useHeadRise(ref)
+
+  useEffect(() => {
+    setThemeKey(themeNow())
+    const on = (e) => setThemeKey(e.detail)
+    window.addEventListener('ar:theme', on)
+    const el = ref.current
+    let io = null
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '800px 0px' })
+      io.observe(el)
+    } else setNear(true)
+    return () => { window.removeEventListener('ar:theme', on); io?.disconnect() }
+  }, [])
+
+  useEffect(() => addMotion(() => {
+    const el = ref.current
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 900px)', () => {
+      const track = el.querySelector('.prog__track')
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth)
+      el.classList.add('is-sideways')
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+      })
+      el.querySelectorAll('.prog__ph img').forEach((img) => {
+        gsap.fromTo(img, { scale: 1.12, xPercent: -4 }, { scale: 1, xPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.prog__ph'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
+      })
+      return () => el.classList.remove('is-sideways')
+    })
+    return () => mm.revert()
+  }), [])
+
+  return (
+    <section className="sec programmes" id="programmes" ref={ref} aria-labelledby="programmes-h">
+      <div className="prog__track">
+        <div className="prog__panel prog__intro">
+          <div className="prog__intro-text">
+            <Rise id="programmes-h" className="display" lines={['Two', 'programmes', 'abroad']} />
+            <p className="lead">Cornell University in 2024 and the National University of Singapore in 2025, both taken alongside my degree.</p>
+          </div>
+          <div className="globe" ref={globeRef} role="img" aria-label="A globe with two arcs from Hyderabad: one to Ithaca, New York, for Cornell in 2024, and one to Singapore for NUS in 2025">
+            {near ? <Suspense fallback={null}><Globe key={theme} /></Suspense> : null}
+          </div>
+        </div>
+        {TRIPS.map((t) => (
+          <article className="prog__panel prog__ph" key={t.title}>
+            <figure className="prog__pic"><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" decoding="async" /></figure>
+            <div className="prog__txt">
+              <h3 className="prog__title">{t.title}</h3>
+              <p className="label">{t.when}</p>
+              <p className="prog__p">{t.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ tools and applications, and the band of disciplines */
 const TOOLS = [
   ['claude-code.svg', 'Claude Code', 'AI coding agent'], ['antigravity.svg', 'Google Antigravity', 'AI code editor'],
   ['nextjs.svg', 'Next.js', 'React framework', 'ic-ink'], ['react.svg', 'React', 'Interface library'],
@@ -47,126 +168,92 @@ const TOOLS = [
   ['github.svg', 'GitHub', 'Code and versions', 'ic-ink'],
 ]
 const APPS = [
-  ['canva.svg', 'Canva', 'Design'], ['capcut.svg', 'CapCut', 'Video editing'], ['filmora.svg', 'Filmora', 'Video editing'],
+  ['canva.svg', 'Canva', 'Design'], ['capcut.svg', 'CapCut', 'Video editing', 'ic-ink'], ['filmora.svg', 'Filmora', 'Video editing'],
   ['wix.svg', 'Wix', 'Website builder', 'ic-wide ic-ink'], ['xlsx.svg', 'Excel', 'Analysis and reports'],
 ]
+const BAND = ['Growth marketing', 'Organic search', 'Content strategy', 'Business analytics', 'Web development', 'Brand development']
+
 const Kit = ({ items }) => (
-  <ul className="kit ic-dark">
+  <ul className="kit">
     {items.map(([f, name, use, cls]) => (
       <li key={name}>
-        <img className={`ic ic-svg ${cls || ''}`} src={`assets/icons/${f}`} alt="" width="28" height="28" loading="lazy" />
-        <span className="kit__name">{name}<small>{use}</small></span>
+        <img className={`kit__ic ${cls || ''}`} src={`assets/icons/${f}`} alt="" width="28" height="28" loading="lazy" />
+        <span className="kit__name">{name}</span>
+        <span className="kit__use">{use}</span>
       </li>
     ))}
   </ul>
 )
 
 export function Toolkit() {
+  const ref = useRef(null)
+  useHeadRise(ref)
   return (
-    <section className="section ground-surface" id="toolkit" aria-labelledby="toolkit-h">
-      <div className="wrap stack-8 fill">
-        <div className="section-head">
-          <h2 id="toolkit-h">The tools and applications I work with</h2>
-          <p>Tools for building and shipping websites. Applications for the designs, videos and numbers around them.</p>
+    <section className="sec toolkit" id="toolkit" ref={ref} aria-labelledby="toolkit-h">
+      <div className="wrap">
+        <div className="sec__head">
+          <Rise id="toolkit-h" className="display" lines={['Tools and', 'applications']} />
+          <p className="lead">Tools for building and shipping websites. Applications for the designs, videos and numbers around them.</p>
         </div>
-        <div className="grid grid--top kit-grid">
-          <div className="span-7 stack-4">
-            <h3 className="t-label muted">Tools I build with</h3>
-            <Kit items={TOOLS} />
-          </div>
-          <div className="span-4 start-9 stack-4">
-            <h3 className="t-label muted">Applications I create with</h3>
-            <Kit items={APPS} />
-          </div>
+        <div className="kits">
+          <div className="kits__tools"><h3 className="label">Tools I build with</h3><Kit items={TOOLS} /></div>
+          <div className="kits__apps"><h3 className="label">Applications I create with</h3><Kit items={APPS} /></div>
+        </div>
+      </div>
+      <div className="band" aria-label="What I work on">
+        <div className="band__run">
+          {[0, 1].map((k) => (
+            <ul key={k} className="band__set" aria-hidden={k === 1 ? true : undefined}>
+              {BAND.map((b) => <li key={b}>{b}</li>)}
+            </ul>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------------ experience: where I have worked and led */
-export function Experience() {
-  return (
-    <section className="section" id="experience" aria-labelledby="experience-h">
-      <div className="wrap grid grid--top fill">
-        <div className="span-5">
-          <div className="section-head">
-            <h2 id="experience-h">Where I've worked and led</h2>
-            <p>A marketing internship, a podcast club and a sports event, before and during my degree.</p>
-          </div>
-          <div className="exp__links">
-            <a className="link" href={RESUME} download>Download my résumé<Arrow /></a>
-            <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">See me on LinkedIn<Arrow /></a>
-          </div>
-        </div>
-        <ul className="rows span-6 start-7">
-          <li><span className="rows__name">Brand Development &amp; Marketing Intern<small>Standard Group of Companies Pvt. Ltd.</small></span><span className="rows__value">30 Jun to 25 Jul 2025</span>
-            <p>Worked across design and digital marketing on live brand projects, and helped tighten how the brand team ran its work.</p></li>
-          <li><span className="rows__name">Logistics Lead &amp; Podcast Host<small>Vocalyx Podcast Club, Mahindra University</small></span><span className="rows__value">Sep 2025 to May 2026</span>
-            <p>Ran logistics for the university's podcast club and hosted episodes with outside guests and industry professionals.</p></li>
-          <li><span className="rows__name">Volunteer Team Lead<small>Powerlifting Meet 2023</small></span><span className="rows__value">2023</span>
-            <p>Led the volunteers who set up the competition equipment, kept the schedule and worked with the judges on the rules.</p></li>
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ grades and achievements (the record, beside the globe) */
-const MARKS = [
-  { label: 'Degree CGPA', num: '7.97', of: '/ 10', line: 'BBA in Digital Technologies, Marketing & Entrepreneurship · Mahindra University, 2023 to 2026' },
-  { label: 'Class XII, CBSE', num: '80.4', of: '%', line: 'Commerce and Informatics Practices · Sadhu Vaswani International School, 2023' },
+/* ------------------------------------------------------------------ where I've worked and led */
+const JOBS = [
+  { when: '30 Jun to 25 Jul 2025', role: 'Brand Development & Marketing Intern', org: 'Standard Group of Companies Pvt. Ltd.', what: 'Worked across design and digital marketing on live brand projects, and helped tighten how the brand team ran its work.' },
+  { when: 'Sep 2025 to May 2026', role: 'Logistics Lead & Podcast Host', org: 'Vocalyx Podcast Club, Mahindra University', what: "Ran logistics for the university's podcast club and hosted episodes with outside guests and industry professionals." },
+  { when: '2023', role: 'Volunteer Team Lead', org: 'Powerlifting Meet 2023', what: 'Led the volunteers who set up the competition equipment, kept the schedule and worked with the judges on the rules.' },
 ]
 
-export function Grades() {
+export function Experience() {
   const ref = useRef(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) { setNear(true); return }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '600px 0px' })
-    io.observe(el)
-    // also fetch it once the page is idle after load, so the globe is ready before anyone scrolls to it
-    let t = 0
-    const idle = () => { t = setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => setNear(true)), 1500) }
-    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true })
-    return () => { io.disconnect(); clearTimeout(t); window.removeEventListener('load', idle) }
-  }, [])
+  useHeadRise(ref)
   return (
-    <section className="section ground-surface" id="grades" aria-labelledby="grades-h" style={{ '--hm': 2 }}>
-      <div className="wrap grid grid--top fill">
-        <div className="span-6 grades__text">
-          <div className="section-head">
-            <h2 id="grades-h">Grades and achievements</h2>
-            <p>My marks from university and school, and the two programmes abroad I earned a place on during my degree.</p>
+    <section className="sec experience" id="experience" ref={ref} aria-labelledby="experience-h">
+      <div className="wrap">
+        <div className="sec__head">
+          <Rise id="experience-h" className="display" lines={["Where I've", 'worked and led']} />
+          <div className="sec__side">
+            <p className="lead">A marketing internship, a podcast club and a sports event, before and during my degree.</p>
+            <div className="pills">
+              <a className="pill" href={RESUME} download>Download my résumé<Arrow /></a>
+              <a className="pill" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn<Arrow up /></a>
+            </div>
           </div>
-          <dl className="marks">
-            {MARKS.map((m) => (
-              <div className="marks__item" key={m.label}>
-                <dt>{m.label}</dt>
-                <dd><span className="marks__num">{m.num}</span><span className="marks__of">{m.of}</span></dd>
-                <dd className="marks__line">{m.line}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="rows grades__wins">
-            <li><span className="rows__name">Top 20% of the NUS cohort<small>Letter of commendation, AI-Powered Business Analytics</small></span><span className="rows__value">June 2025</span></li>
-            <li><span className="rows__name">Cornell University summer immersion<small>Business core and global leadership, under Prof. Neil Tarallo</small></span><span className="rows__value">2024</span></li>
-          </ul>
-          <a className="link grades__capstone" href={CAPSTONE} download>Download my capstone (PDF, 22 MB)<Arrow /></a>
         </div>
-        <div className="span-5 start-8 globe" ref={ref} role="img" aria-label="A globe with two arcs from Hyderabad: one to Ithaca, New York, for Cornell in 2024, and one to Singapore for NUS in 2025">
-          {near ? <Suspense fallback={null}><Globe /></Suspense> : null}
-        </div>
+        <ol className="jobs">
+          {JOBS.map((j) => (
+            <li className="job" key={j.role}>
+              <span className="job__when label">{j.when}</span>
+              <div className="job__head"><h3 className="job__role">{j.role}</h3><p className="job__org">{j.org}</p></div>
+              <p className="job__what">{j.what}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------------ certificates (peek-list) */
+/* ------------------------------------------------------------------ six certificates: the list, and the paper it points at */
 const CERTS = [
   ['nus-commendation', 'Commendation, top 20% of the cohort', 'National University of Singapore', 'June 2025', 'media/certs/nus-commendation.webp', 1241, 1755, 'The NUS letter of commendation for a top 20% finish'],
-  ['nus-completion', 'AI-Powered Business Analytics', 'National University of Singapore, School of Computing', 'June 2025', 'media/certs/nus-completion.webp', 1241, 1754, 'The NUS certificate of completion for AI-Powered Business Analytics'],
+  ['nus-completion', 'AI-Powered Business Analytics', 'NUS School of Computing', 'June 2025', 'media/certs/nus-completion.webp', 1241, 1754, 'The NUS certificate of completion for AI-Powered Business Analytics'],
   ['cornell', 'Business core and global leadership', 'Cornell University', 'Summer 2024', 'media/cornell-certificate.webp', 1200, 1600, 'The Cornell University programme certificate'],
   ['redbull', 'Off-Premise Sales Job Simulation', 'Red Bull, on Forage', 'February 2025', 'media/certs/redbull-forage.webp', 1755, 1240, 'The Forage certificate for the Red Bull off-premise sales job simulation'],
   ['hubspot', 'Inbound Sales', 'HubSpot Academy', 'Valid to June 2028', 'media/certs/hubspot-inbound.webp', 1140, 880, 'The HubSpot Academy Inbound Sales certificate'],
@@ -174,56 +261,89 @@ const CERTS = [
 ]
 
 export function Certificates() {
+  const ref = useRef(null)
+  const [on, setOn] = useState(0)
+  useHeadRise(ref)
   return (
-    <section className="section ground-surface" id="certificates" aria-labelledby="certificates-h" style={{ '--hm': 2 }}>
-      <div className="wrap">
-        <div className="section-head"><h2 id="certificates-h">Six certificates</h2><p>Courses and job simulations I finished alongside my degree.</p></div>
-        <div className="grid grid--top fill" data-peek>
-          <ul className="rows span-6">
-            {CERTS.map(([key, name, org, when]) => (
-              <li key={key} data-peek-to={key} tabIndex={0}><span className="rows__name">{name}</span><span className="rows__value">{when}</span><p>{org}</p></li>
+    <section className="sec certs" id="certificates" ref={ref} aria-labelledby="certificates-h">
+      <div className="wrap certs__grid">
+        <div className="certs__list">
+          <div className="sec__head sec__head--stack">
+            <Rise id="certificates-h" className="display" lines={['Six', 'certificates']} />
+            <p className="lead">Courses and job simulations I finished alongside my degree. Point at one to see it.</p>
+          </div>
+          <ul className="cert-rows">
+            {CERTS.map(([key, name, org, when, src, w, h, alt], i) => (
+              <li key={key}>
+                <button type="button" className="cert" aria-pressed={on === i} aria-controls="cert-frame" onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+                  <span className="cert__name">{name}</span>
+                  <span className="cert__org">{org}</span>
+                  <span className="cert__when label">{when}</span>
+                </button>
+                <img className="cert__thumb" src={src} width={w} height={h} alt={alt} loading="lazy" decoding="async" />
+              </li>
             ))}
           </ul>
-          <div className="frame frame--photo frame--fill span-6 start-7">
-            {CERTS.map(([key, , , , src, w, h, alt], i) => (
-              <img key={key} className="frame__img" data-peek-for={key} src={src} width={w} height={h} alt={alt} loading="lazy" hidden={i > 0} />
-            ))}
-          </div>
+        </div>
+        <div className="cert-frame" id="cert-frame" aria-live="polite">
+          {CERTS.map(([key, , , , src, w, h, alt], i) => (
+            <img key={key} className={`cert-frame__img${on === i ? ' is-on' : ''}`} src={src} width={w} height={h} alt={on === i ? alt : ''} aria-hidden={on === i ? undefined : true} loading="lazy" decoding="async" />
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------------ the close and the footer (close-type, footer-dark) */
-export function Closing() {
+/* ------------------------------------------------------------------ the close: ink again, and every way to reach him */
+export function Contact() {
+  const ref = useRef(null)
+  const [copied, setCopied] = useState(false)
+  useHeadRise(ref)
+  async function copy() {
+    try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2200) }
+    catch (e) { window.location.href = `mailto:${EMAIL}` }
+  }
   return (
-    <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="closing__cta close--type">
-          <div className="section-head">
-            <h2 id="close-h">Questions about my application? Email Adarsh</h2>
-            <p>Write to {EMAIL}, or download my résumé and capstone first.</p>
-          </div>
-          <a className="btn btn--primary btn--xl btn--wide" href={`mailto:${EMAIL}`}>Email Adarsh<Arrow /></a>
+    <footer className="contact" id="contact" ref={ref} aria-labelledby="contact-h">
+      <Ink hostRef={ref} seedDelay={400} />
+      <div className="wrap contact__in">
+        <div className="contact__top">
+          <a className="head__name contact__mark" href="#top" aria-label="Adarsh Reddy, back to the top"><span>Adarsh</span><span>Reddy</span></a>
+          <a className="label contact__up" href="#top">Back to top<Arrow up /></a>
         </div>
-        <div className="closing__links">
-          <div className="grid">
-            <div className="span-4 stack-4">
-              <a className="nav__logo" href="#top"><span className="mark" data-mark="dots" aria-hidden="true"></span>Adarsh Reddy</a>
-              <p className="footer__lede">Marketing, SEO and content, and the websites they run on.</p>
-            </div>
-            <div className="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#grades">Grades</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#experience">Experience</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Proof</h3><ul><li><a href="#certificates">Certificates</a></li><li><a href={RESUME} download>Résumé</a></li><li><a href={CAPSTONE} download>Capstone</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Portfolio showcase</a></li><li><a href="#clinic-desk">Clinic Desk</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href={`mailto:${EMAIL}`}>Email</a></li></ul></div>
-          </div>
-          <div className="footer__legal">
-            <span>&copy; 2026 Adarsh Reddy</span>
-            <span>Built with React, Three.js, Tailwind and Vite</span>
-          </div>
+        <Rise id="contact-h" className="contact__h" lines={['Get in', 'touch.']} />
+        <ul className="reach">
+          <li>
+            <span className="label">Email</span>
+            <a className="reach__v" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button type="button" className="pill pill--sm" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+            <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
+          </li>
+          <li>
+            <span className="label">LinkedIn</span>
+            <a className="reach__v" href={LINKEDIN} target="_blank" rel="noopener noreferrer">in/adarsh-reddy</a>
+            <a className="pill pill--sm" href={LINKEDIN} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">Open<Arrow up /></a>
+          </li>
+          <li>
+            <span className="label">Résumé</span>
+            <a className="reach__v" href={RESUME} download>PDF</a>
+            <a className="pill pill--sm" href={RESUME} download tabIndex={-1} aria-hidden="true">Download</a>
+          </li>
+          <li>
+            <span className="label">Capstone</span>
+            <a className="reach__v" href={CAPSTONE} download>PDF, 22 MB</a>
+            <a className="pill pill--sm" href={CAPSTONE} download tabIndex={-1} aria-hidden="true">Download</a>
+          </li>
+        </ul>
+        <div className="contact__foot label">
+          <span>Hyderabad, India</span>
+          <span className="contact__note">Questions about my application? Write any time.</span>
+          <span>&copy; 2026 Adarsh Reddy</span>
         </div>
       </div>
     </footer>
   )
 }
+
+export { ScrollTrigger }
