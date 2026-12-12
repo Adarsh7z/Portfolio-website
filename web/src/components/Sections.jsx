@@ -84,10 +84,10 @@ export function Toolkit() {
   )
 }
 
-/* ------------------------------------------------------------------ experience (surface pair, part 1) */
+/* ------------------------------------------------------------------ experience: where I have worked and led */
 export function Experience() {
   return (
-    <section className="section ground-surface" id="experience" aria-labelledby="experience-h">
+    <section className="section" id="experience" aria-labelledby="experience-h">
       <div className="wrap grid grid--top fill">
         <div className="span-5">
           <div className="section-head">
@@ -112,8 +112,13 @@ export function Experience() {
   )
 }
 
-/* ------------------------------------------------------------------ education (surface pair, part 2) */
-export function Education() {
+/* ------------------------------------------------------------------ grades and achievements (the record, beside the globe) */
+const MARKS = [
+  { label: 'Degree CGPA', num: '7.97', of: '/ 10', line: 'BBA in Digital Technologies, Marketing & Entrepreneurship · Mahindra University, 2023 to 2026' },
+  { label: 'Class XII, CBSE', num: '80.4', of: '%', line: 'Commerce and Informatics Practices · Sadhu Vaswani International School, 2023' },
+]
+
+export function Grades() {
   const ref = useRef(null)
   const [near, setNear] = useState(false)
   useEffect(() => {
@@ -128,20 +133,29 @@ export function Education() {
     return () => { io.disconnect(); clearTimeout(t); window.removeEventListener('load', idle) }
   }, [])
   return (
-    <section className="section ground-surface" id="education" aria-labelledby="education-h" style={{ '--hm': 2 }}>
+    <section className="section ground-surface" id="grades" aria-labelledby="grades-h" style={{ '--hm': 2 }}>
       <div className="wrap grid grid--top fill">
-        <div className="span-5 tw:flex tw:flex-col tw:gap-8">
+        <div className="span-6 grades__text">
           <div className="section-head">
-            <h2 id="education-h">A business degree, with code in it</h2>
-            <p>My degree in Hyderabad and two immersions abroad, in Ithaca and Singapore, with how far each sits from home.</p>
+            <h2 id="grades-h">Grades and achievements</h2>
+            <p>My marks from university and school, and the two programmes abroad I earned a place on during my degree.</p>
           </div>
-          <ul className="rows">
-            <li><span className="rows__name">BBA in Digital Technologies<small>Mahindra University, Hyderabad · Marketing &amp; Entrepreneurship</small></span><span className="rows__value">2023 to 2026</span>
-              <p>Graduated with a CGPA of 7.97 out of 10.</p></li>
+          <dl className="marks">
+            {MARKS.map((m) => (
+              <div className="marks__item" key={m.label}>
+                <dt>{m.label}</dt>
+                <dd><span className="marks__num">{m.num}</span><span className="marks__of">{m.of}</span></dd>
+                <dd className="marks__line">{m.line}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="rows grades__wins">
+            <li><span className="rows__name">Top 20% of the NUS cohort<small>Letter of commendation, AI-Powered Business Analytics</small></span><span className="rows__value">June 2025</span></li>
+            <li><span className="rows__name">Cornell University summer immersion<small>Business core and global leadership, under Prof. Neil Tarallo</small></span><span className="rows__value">2024</span></li>
           </ul>
-          <a className="link" href={CAPSTONE} download>Download my capstone (PDF, 22 MB)</a>
+          <a className="link grades__capstone" href={CAPSTONE} download>Download my capstone (PDF, 22 MB)<Arrow /></a>
         </div>
-        <div className="span-6 start-7 globe" ref={ref} role="img" aria-label="A globe with two arcs from Hyderabad: one to Ithaca, New York, for Cornell in 2024, and one to Singapore for NUS in 2025">
+        <div className="span-5 start-8 globe" ref={ref} role="img" aria-label="A globe with two arcs from Hyderabad: one to Ithaca, New York, for Cornell in 2024, and one to Singapore for NUS in 2025">
           {near ? <Suspense fallback={null}><Globe /></Suspense> : null}
         </div>
       </div>
@@ -161,9 +175,9 @@ const CERTS = [
 
 export function Certificates() {
   return (
-    <section className="section" id="certificates" aria-labelledby="certificates-h" style={{ '--hm': 2 }}>
+    <section className="section ground-surface" id="certificates" aria-labelledby="certificates-h" style={{ '--hm': 2 }}>
       <div className="wrap">
-        <div className="section-head"><h2 id="certificates-h">Six certificates, from Cornell to HubSpot</h2><p>Courses and job simulations I finished alongside my degree.</p></div>
+        <div className="section-head"><h2 id="certificates-h">Six certificates</h2><p>Courses and job simulations I finished alongside my degree.</p></div>
         <div className="grid grid--top fill" data-peek>
           <ul className="rows span-6">
             {CERTS.map(([key, name, org, when]) => (
@@ -188,8 +202,8 @@ export function Closing() {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">Hiring for marketing or web? Email Adarsh</h2>
-            <p>Write to {EMAIL}, or download the résumé first.</p>
+            <h2 id="close-h">Questions about my application? Email Adarsh</h2>
+            <p>Write to {EMAIL}, or download my résumé and capstone first.</p>
           </div>
           <a className="btn btn--primary btn--xl btn--wide" href={`mailto:${EMAIL}`}>Email Adarsh<Arrow /></a>
         </div>
@@ -199,9 +213,9 @@ export function Closing() {
               <a className="nav__logo" href="#top"><span className="mark" data-mark="dots" aria-hidden="true"></span>Adarsh Reddy</a>
               <p className="footer__lede">Marketing, SEO and content, and the websites they run on.</p>
             </div>
-            <div className="span-2 footer__col"><h3>Work</h3><ul><li><a href="#clinic-desk">Clinic Desk</a></li><li><a href="#work">Portfolio showcase</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Proof</h3><ul><li><a href="#certificates">Certificates</a></li><li><a href={RESUME} download>Résumé</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#grades">Grades</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#experience">Experience</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Proof</h3><ul><li><a href="#certificates">Certificates</a></li><li><a href={RESUME} download>Résumé</a></li><li><a href={CAPSTONE} download>Capstone</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Portfolio showcase</a></li><li><a href="#clinic-desk">Clinic Desk</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href={`mailto:${EMAIL}`}>Email</a></li></ul></div>
           </div>
           <div className="footer__legal">

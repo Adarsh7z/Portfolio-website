@@ -22,7 +22,7 @@ export default function Hero() {
           <p className="hero__lead">Combining business analytics, organic search and intuitive web design to push what marketing can do.</p>
           <div className="btn-row">
             <a className="btn btn--primary" href={`mailto:${EMAIL}`}>Email Adarsh</a>
-            <a className="btn btn--secondary" href="#clinic-desk">See my work</a>
+            <a className="btn btn--secondary" href="#grades">See my grades</a>
           </div>
         </div>
         <dl className="hero__facts">

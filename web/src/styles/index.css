@@ -209,11 +209,24 @@ h3, .t-h3 { letter-spacing: -0.02em; }
 .exp__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); }
 .rows .rows__name small { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 
-/* education: the globe's frame */
-#education > .wrap { grid-template-rows: minmax(0, 1fr); }
+/* grades and achievements: two marks set large in the name's face over a hairline, like a transcript's totals, then
+   the two achievements as rows and the capstone; the globe of the programmes abroad stands beside them */
+#grades > .wrap { grid-template-rows: minmax(0, 1fr); }
+.grades__text { display: flex; flex-direction: column; gap: var(--s-7); }
+.marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); margin: 0; }
+.marks__item { display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.marks__item dt { font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.marks__item dd { margin: 0; }
+.marks__item dd:not(.marks__line) { display: flex; align-items: baseline; gap: .12em; margin-top: var(--s-2); }
+.marks__num { font: 400 clamp(64px, 7.2vw, 112px)/.9 var(--font-name); letter-spacing: -0.02em; color: var(--ink); }
+.marks__of { font: 400 clamp(20px, 2vw, 30px)/1 var(--font-display); letter-spacing: -0.02em; color: var(--p-accent); }
+.marks__line { font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 34ch; text-wrap: pretty; }
+.grades__wins > li { padding-block: var(--s-4); }
+.grades__wins > li:first-child { padding-top: 0; }
+.grades__capstone { align-self: flex-start; }
 @media (min-width: 1024px) {
-  #education .wrap > .span-5 { align-self: stretch; }
-  #education .wrap > .span-5 > .link { margin-top: auto; align-self: flex-start; }
+  #grades .wrap > .span-6 { align-self: stretch; }
+  #grades .grades__capstone { margin-top: auto; }
 }
 .globe { position: relative; overflow: hidden; align-self: stretch; border-radius: var(--r-lg); background: var(--p-inv-bg); min-height: 360px; touch-action: pan-y; }
 .globe canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; cursor: grab; }
@@ -235,7 +248,7 @@ h3, .t-h3 { letter-spacing: -0.02em; }
 .globe__fallback { position: absolute; inset: 0; display: grid; place-content: center; gap: var(--s-2); text-align: center; color: var(--p-inv-ink); }
 
 /* certificates: whole documents, never cropped */
-#certificates .frame--fill { background: var(--surface); }
+#certificates .frame--fill { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 #certificates .frame--fill > .frame__img { object-fit: contain; padding: var(--s-6); }
 #certificates .rows > li { cursor: pointer; padding-block: var(--s-3); }
 #certificates .rows > li:first-child { padding-top: 0; }
@@ -251,7 +264,7 @@ h3, .t-h3 { letter-spacing: -0.02em; }
 /* a short desktop screen: the six certificates sit closer */
 @media (min-width: 640px) and (max-height: 820px) {
   #certificates .rows > li { padding-block: var(--s-2); }
-  #education .wrap > .span-5 { gap: var(--s-5); }
+  .grades__text { gap: var(--s-5); }
 }
 @media (min-width: 640px) and (max-height: 780px) {
   #certificates .rows > li { padding-block: 6px; }
@@ -262,8 +275,8 @@ h3, .t-h3 { letter-spacing: -0.02em; }
 @media (max-width: 639px) {
   main > section > .wrap > .fill { flex: none; }
   /* a row reads down: the name, the dates, then the line */
-  #experience .rows > li, #education .rows > li, #certificates .rows > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
-  #experience .rows .rows__value, #education .rows .rows__value, #certificates .rows .rows__value { grid-column: 1; grid-row: auto; max-width: none; white-space: normal; color: var(--ink); font-size: var(--t-small); text-align: left; }
+  #experience .rows > li, #grades .rows > li, #certificates .rows > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
+  #experience .rows .rows__value, #grades .rows .rows__value, #certificates .rows .rows__value { grid-column: 1; grid-row: auto; max-width: none; white-space: normal; color: var(--ink); font-size: var(--t-small); text-align: left; }
   .globe { min-height: 0; height: 62svh; }
   .about__film { min-height: 0; height: 56svh; }
   .about__text { justify-content: flex-start; gap: var(--s-6); }
@@ -281,4 +294,10 @@ h3, .t-h3 { letter-spacing: -0.02em; }
   .kit > li { min-height: 64px; padding: var(--s-3); gap: var(--s-3); font-size: 15px; }
   .kit .ic { --ic-s: 24px; }
   #certificates .frame--fill > .frame__img { padding: var(--s-4); }
+  .marks { gap: var(--s-4); }
+  /* the globe takes what the two screens leave under the record, so no band of empty ground opens above it */
+  #grades > .wrap { flex: 1 1 auto; grid-template-rows: auto minmax(56svh, 1fr); }
+  #grades .globe { height: auto; }
+  .marks__num { font-size: clamp(52px, 15vw, 64px); }
+  .grades__text { gap: var(--s-6); }
 }

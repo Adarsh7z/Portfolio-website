@@ -4,7 +4,7 @@ import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import ClinicDesk from './components/ClinicDesk.jsx'
 import Showcase from './components/Showcase.jsx'
-import { Toolkit, Programmes, Experience, Education, Certificates, Closing } from './components/Sections.jsx'
+import { Grades, Programmes, Toolkit, Experience, Certificates, Closing } from './components/Sections.jsx'
 
 /* The design kit's behaviour (the phone nav sheet, the hero's entrance, hover motion, the photo-chapters moment,
    the peek list) loads once React has put the page in place, from the kit's own files in assets/, in order. */
@@ -29,13 +29,13 @@ export default function App() {
       <main id="top">
         <Hero />
         <About />
-        <ClinicDesk />
-        <Showcase />
-        <Toolkit />
+        <Grades />
         <Programmes />
+        <Toolkit />
         <Experience />
-        <Education />
         <Certificates />
+        <Showcase />
+        <ClinicDesk />
       </main>
       <Closing />
     </>
