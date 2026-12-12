@@ -12,7 +12,6 @@ colors:
   ink-dark: "#ecece6"
   text-dark: "#d6d6cf"
   muted-dark: "#9d9d95"
-  graphite: "#141413"
 typography:
   name:
     fontFamily: "Meshed Display, Georgia, serif"
@@ -87,7 +86,7 @@ An ink-and-paper monograph. The page is one warm-grey sheet with near-black ink:
 
 The motion is the ink. A live fluid field (WebGL stable fluids) sits behind the name in the hero and behind the close, stirred by the pointer. The work gallery turns from one site to the next through a noisy ink edge. Between them, three scroll moments carry the story: the about statement darkens word by word, the two programmes abroad walk sideways, and the portfolio showcase holds while its four sites turn. Everything else is still.
 
-Light is the default, picked for daytime reading by admissions staff; a Dark switch inverts paper and ink. A Motion switch stops every moving part and lays the pinned moments out as plain lists. The Clinic Desk case study is the one inverted chapter: graphite ground, paper type.
+Light is the default, picked for daytime reading by admissions staff; a Dark switch inverts paper and ink. A Motion switch stops every moving part and lays the pinned moments out as plain lists. The Clinic Desk case study uses the same paper, ink, rules and type as every other section; its app screenshots are the only other colour on the page.
 
 ## Colors
 
@@ -100,7 +99,6 @@ Light is the default, picked for daytime reading by admissions staff; a Dark swi
 - **Text** `#2B2B28` (dark `#D6D6CF`): reading copy.
 - **Muted** `#5B5B55` (dark `#9D9D95`): labels, dates, secondary lines; 5.6:1 on paper.
 - **Lines**: ink at 16% for row rules, 34% for section rules and pill outlines.
-- **Graphite** `#141413`: the Clinic Desk chapter ground.
 
 ### Named Rules
 - **One ink.** No accent colour on the page itself. Colour enters only through photographs, screenshots and the real tool icons on hover.

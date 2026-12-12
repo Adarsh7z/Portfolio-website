@@ -8,7 +8,7 @@ const Globe = lazy(() => import('./Globe.jsx'))
 
 /* Section headings rise out of a mask the first time they reach the screen (motion on only; they are in place by
    default). Used by every section below. */
-function useHeadRise(ref) {
+export function useHeadRise(ref) {
   useEffect(() => addMotion(() => {
     const el = ref.current
     const ctx = gsap.context(() => {
@@ -22,7 +22,7 @@ function useHeadRise(ref) {
     return () => ctx.revert()
   }), [ref])
 }
-const Rise = ({ lines, as: Tag = 'h2', id, className = '' }) => (
+export const Rise = ({ lines, as: Tag = 'h2', id, className = '' }) => (
   <Tag id={id} className={`rise ${className}`}>
     {lines.map((l, i) => <span key={i} className="rise__line"><span className="rise__in">{l}</span></span>)}
   </Tag>
