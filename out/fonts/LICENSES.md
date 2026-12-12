@@ -11,8 +11,8 @@ The files here are the designers' own web fonts, unmodified (each licence forbid
 Geist and Geist Mono (SIL Open Font License 1.1) load from Google Fonts.
 
 How they are used:
-- Meshed Display Light: the name (the hero, the loader count), the grade figures and the Clinic Desk title, in their own capitals.
+- Meshed Display Light: the name (the hero, the loader count), the grade figures and the Clinic Desk figures, in their own capitals. The tab icon (favicon.svg, favicon.ico, apple-touch-icon.png) draws its "AR" from these outlines; the font file itself is unchanged.
 - Absans: every uppercase display line, heading, label, button and the navigation.
 - Merchant Light: the emphasised half of a Clinic Desk heading.
 - Geist: reading text.
-- Geist Mono: dates and code inside the Clinic Desk case study.
+- Geist Mono: the terminal printout and inline code inside the Clinic Desk case study.
