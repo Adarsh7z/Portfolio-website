@@ -5,7 +5,7 @@ import { Arrow } from './About.jsx'
 
 /* The featured case study, set in the page's own system: paper and ink in both themes, ruled rows instead of cards,
    uppercase Absans headings, Meshed figures and step numbers, Geist for reading. Each chapter carries its name in a
-   side column. The figures count up and the build-steps rail fills as you read (motion on only: with motion off
+   side column. The figures soak in and the build-steps rail fills as you read (motion on only: with motion off
    everything is in place). Every screenshot opens in a viewer that steps through all of them.
    Screenshots in case-studies/clinic-desk/ were captured from the app's demo mode: every patient shown is made up.
    No real patient data appears on this page. */
@@ -208,18 +208,6 @@ export default function ClinicDesk() {
     const el = ref.current
     const steps = el.querySelectorAll('.cl-step')
     const ctx = gsap.context(() => {
-      // the figures count up once
-      el.querySelectorAll('[data-count]').forEach((n) => {
-        const to = +n.dataset.count
-        if (!to) return
-        const o = { v: 0 }
-        gsap.to(o, {
-          v: to, duration: 1.6, ease: 'expo.out',
-          onUpdate: () => { n.textContent = Math.round(o.v) },
-          onComplete: () => { n.textContent = to },
-          scrollTrigger: { trigger: n, start: 'top 88%', once: true },
-        })
-      })
       gsap.from('.cl-stat', { '--rule': 0, duration: 1.4, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.cl-stats', start: 'top 88%', once: true } })
       // the rail fills as you read the six steps, and each step comes up as you reach it
       steps.forEach((s) => s.classList.remove('is-on'))
@@ -228,7 +216,6 @@ export default function ClinicDesk() {
     }, el)
     return () => {
       ctx.revert()
-      el.querySelectorAll('[data-count]').forEach((n) => { n.textContent = n.dataset.count })
       steps.forEach((s) => s.classList.add('is-on'))
     }
   }), [])
@@ -260,7 +247,7 @@ export default function ClinicDesk() {
           {STATS.map((s) => (
             <div className="cl-stat" key={s.label}>
               <dt className="cl-stat__l">{s.label}</dt>
-              <dd className="cl-stat__n">{s.pre}<span data-count={s.n}>{s.n}</span></dd>
+              <dd className="cl-stat__n" data-soak="">{s.pre}{s.n}</dd>
             </div>
           ))}
         </dl>
@@ -414,7 +401,7 @@ export default function ClinicDesk() {
             <div className="cl-tools">
               <h4 className="cl-h4">Tools I used</h4>
               <ul>{TOOLS.map(([f, name, cls]) => (
-                <li key={name}><img className={`cl-tools__ic ${cls || ''}`} src={`assets/icons/${f}`} alt="" width="20" height="20" loading="lazy" decoding="async" />{name}</li>
+                <li key={name}><img className={`cl-tools__ic ${cls || ''}`} src={`assets/icons/${f}`} alt="" width="20" height="20" loading="lazy" decoding="async" /><span className="cl-tools__n">{name}</span></li>
               ))}</ul>
             </div>
           </div>

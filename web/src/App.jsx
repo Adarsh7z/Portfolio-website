@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import Loader from './components/Loader.jsx'
 import Cursor from './components/Cursor.jsx'
 import Nav from './components/Nav.jsx'
+import PageInk from './components/PageInk.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Showcase from './components/Showcase.jsx'
@@ -14,7 +14,7 @@ export default function App() {
   useEffect(() => { startMotion() }, [])
   return (
     <>
-      <Loader />
+      <PageInk />
       <Cursor />
       <Nav />
       <main id="main">

@@ -182,8 +182,10 @@ function mount(THREE, flat, host, labels, reduced, api) {
   let visible = true
   let dragging = false
   let raf = 0
+  let compiled = false
 
   function draw(dt) {
+    if (!compiled) return
     if (!dragging && !paused && !reduced) rotY += dt * 0.00007
     globe.rotation.y = rotY
     tilt.rotation.x = rotX
@@ -204,10 +206,13 @@ function mount(THREE, flat, host, labels, reduced, api) {
     draw(dt)
     raf = (visible && (!paused || dragging) && !reduced) ? requestAnimationFrame(loop) : 0
   }
-  function kick() { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(loop) } }
+  function kick() { if (!raf && compiled) { t0 = performance.now(); raf = requestAnimationFrame(loop) } }
 
-  size(); draw(0)
-  if (!reduced) kick()
+  // the shaders compile in the background first, so the scroll never waits for them
+  let gone = false
+  const begin = () => { if (gone) return; compiled = true; draw(0); if (!reduced) kick() }
+  size()
+  renderer.compileAsync(scene, camera).then(begin, begin)
 
   // drag to turn (pointer events: mouse, pen and touch; a vertical swipe still scrolls the page)
   let px = 0, py = 0
@@ -234,6 +239,7 @@ function mount(THREE, flat, host, labels, reduced, api) {
   api.current = { setPaused(v) { paused = v; if (!v) kick(); else draw(0) } }
 
   return () => {
+    gone = true
     cancelAnimationFrame(raf); ro.disconnect(); io.disconnect()
     el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move)
     el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up)

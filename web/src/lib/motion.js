@@ -12,6 +12,11 @@ let lenis = null
 let started = false
 const tick = (t) => lenis?.raf(t * 1000)
 
+// a section may take over the wheel while it holds the screen: its handler returns false for an event it has dealt with
+const wheels = new Set()
+export const onWheel = (fn) => { wheels.add(fn); return () => wheels.delete(fn) }
+export const getLenis = () => lenis
+
 export const motionOn = () => typeof document !== 'undefined' && document.documentElement.dataset.motion !== 'off'
 export { gsap, ScrollTrigger }
 
@@ -35,7 +40,7 @@ function stop(fn) {
 
 function startLenis() {
   if (lenis) return
-  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, smoothWheel: true })
+  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, smoothWheel: true, virtualScroll: (d) => { for (const fn of wheels) if (fn(d) === false) return false; return true } })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add(tick)
   gsap.ticker.lagSmoothing(0)
@@ -89,10 +94,6 @@ export function scrollToEl(el, offset = 0) {
     el.focus({ preventScroll: true })
   }
 }
-export function scrollToY(y) {
-  if (lenis) lenis.scrollTo(y, { duration: 1.1 })
-  else window.scrollTo(0, y)
-}
 export function lockScroll(on) {
   if (lenis) on ? lenis.stop() : lenis.start()
   document.documentElement.classList.toggle('is-locked', on)
@@ -107,9 +108,11 @@ export function setMotion(on) {
 
 export function setTheme(t) {
   document.documentElement.dataset.theme = t
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#121211' : '#e9e9e5')
   try { localStorage.setItem('ar-theme', t) } catch (e) {}
   window.dispatchEvent(new CustomEvent('ar:theme', { detail: t }))
 }
 export const themeNow = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme) || 'light'
 // the ink colour each theme draws with
-export const inkRGB = (t = themeNow()) => (t === 'dark' ? [0.9, 0.9, 0.87] : [0.07, 0.07, 0.066])
+export const inkRGB = (t = themeNow()) => (t === 'dark' ? [0.925, 0.925, 0.902] : [0.0706, 0.0706, 0.0667])
+export const paperRGB = (t = themeNow()) => (t === 'dark' ? [0.0706, 0.0706, 0.0667] : [0.914, 0.914, 0.898])

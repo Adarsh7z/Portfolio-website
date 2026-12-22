@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { EMAIL, LINKEDIN, INTRO_VIDEO } from '../lib/facts.js'
-import { addMotion, gsap, lockScroll } from '../lib/motion.js'
+import { addMotion, gsap, inkRGB, lockScroll } from '../lib/motion.js'
+import { bleedOver } from '../lib/bleed.js'
 
 export const Arrow = ({ up }) => (
   <svg className={`arrow${up ? ' arrow--up' : ''}`} viewBox="0 0 12 12" aria-hidden="true">
@@ -8,7 +9,7 @@ export const Arrow = ({ up }) => (
   </svg>
 )
 
-/* About, in two beats: "Hi, I'm Adarsh." set large around his portrait, which develops from a pale print as it comes up the screen; then his own
+/* About, in two beats: "Hi, I'm Adarsh." set large around his portrait, which comes up out of a blot of ink; then his own
    words, his introduction video and the ways to reach him. */
 export default function About() {
   const ref = useRef(null)
@@ -18,16 +19,16 @@ export default function About() {
 
   useEffect(() => addMotion(() => {
     const el = ref.current
-    const mm = gsap.matchMedia()
+    const pic = bleedOver(el.querySelector('.hi__photo img'), { ink: inkRGB(), origin: [0.5, 0.56], gray: 1, lag: 0.2, grain: 2.1, pad: 90 })
+    const onTheme = () => pic.ink(inkRGB())
+    window.addEventListener('ar:theme', onTheme)
     const ctx = gsap.context(() => {
-      gsap.fromTo('.hi__photo img', { filter: 'grayscale(1) contrast(0.45) brightness(1.55) blur(6px)', scale: 1.08 }, {
-        filter: 'grayscale(1) contrast(1.05) brightness(1) blur(0px)', scale: 1, ease: 'none',
-        scrollTrigger: { trigger: '.hi', start: 'top 85%', end: 'center 50%', scrub: true },
-      })
+      const o = { v: 0 }
+      gsap.to(o, { v: 1, ease: 'none', onUpdate: () => pic.set(o.v), scrollTrigger: { trigger: '.hi__photo', start: 'top 92%', end: 'top 30%', scrub: 0.4 } })
       gsap.fromTo('.hi__l1', { xPercent: -6 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.hi', start: 'top bottom', end: 'center center', scrub: true } })
       gsap.fromTo('.hi__l2', { xPercent: 6 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.hi', start: 'top bottom', end: 'center center', scrub: true } })
     }, el)
-    return () => { ctx.revert(); mm.revert() }
+    return () => { window.removeEventListener('ar:theme', onTheme); ctx.revert(); pic.destroy() }
   }), [])
 
   useEffect(() => {
@@ -84,7 +85,7 @@ export default function About() {
         <div className="video" role="dialog" aria-modal="true" aria-label="Adarsh Reddy's introduction video" onClick={(e) => { if (e.target === e.currentTarget) stop() }}>
           <div className="video__frame">
             <iframe src={`https://www.youtube-nocookie.com/embed/${INTRO_VIDEO}?autoplay=1&rel=0&playsinline=1`}
-              title="Adarsh Reddy's introduction" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+              title="Adarsh Reddy's introduction" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           </div>
           <button type="button" className="pill video__close" ref={closeRef} onClick={stop}>Close video</button>
         </div>

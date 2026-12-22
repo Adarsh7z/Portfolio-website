@@ -1,25 +1,32 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { EMAIL, RESUME, LINKEDIN, CAFE_ADDA_APP, CAPSTONE_SLIDES, CAPSTONE_PPTX, CAPSTONE_REPORT } from '../lib/facts.js'
-import { addMotion, gsap, ScrollTrigger, themeNow } from '../lib/motion.js'
+import { addMotion, gsap, inkRGB, motionOn, ScrollTrigger, themeNow } from '../lib/motion.js'
+import { bleedOver, createBleed, readyPicture, warmBleed } from '../lib/bleed.js'
+import { canSoak, soak } from '../lib/soak.js'
+import { pourRows } from '../lib/pour.js'
 import Ink from './Ink.jsx'
 import { Arrow } from './About.jsx'
 
 const Globe = lazy(() => import('./Globe.jsx'))
 
-/* Section headings rise out of a mask the first time they reach the screen (motion on only; they are in place by
-   default). Used by every section below. */
+/* Section headings and the big figures soak into the paper the first time they reach the screen (`.rise`, and anything
+   marked data-soak). Phones and Safari get a quick rise from a mask instead. With motion off they are simply there. */
 export function useHeadRise(ref) {
   useEffect(() => addMotion(() => {
     const el = ref.current
+    const ends = []
+    const wet = canSoak()
     const ctx = gsap.context(() => {
-      el.querySelectorAll('.rise').forEach((h) => {
-        gsap.from(h.querySelectorAll('.rise__in'), {
-          yPercent: 108, duration: 1.1, ease: 'expo.out', stagger: 0.07,
-          scrollTrigger: { trigger: h, start: 'top 88%', once: true },
-        })
+      el.querySelectorAll('.rise, [data-soak]').forEach((h) => {
+        if (wet) {
+          h.classList.add('is-dry')
+          ScrollTrigger.create({ trigger: h, start: 'top 86%', once: true, onEnter: () => { h.classList.remove('is-dry'); ends.push(soak(h)) } })
+        } else if (h.matches('.rise')) {
+          gsap.from(h.querySelectorAll('.rise__in'), { yPercent: 108, duration: 1, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: h, start: 'top 88%', once: true } })
+        }
       })
     }, el)
-    return () => ctx.revert()
+    return () => { ends.forEach((f) => f()); el.querySelectorAll('.is-dry').forEach((h) => h.classList.remove('is-dry')); ctx.revert() }
   }), [ref])
 }
 export const Rise = ({ lines, as: Tag = 'h2', id, className = '' }) => (
@@ -39,19 +46,9 @@ export function Grades() {
   useEffect(() => addMotion(() => {
     const el = ref.current
     const ctx = gsap.context(() => {
-      el.querySelectorAll('[data-count]').forEach((n) => {
-        const to = parseFloat(n.dataset.count), dec = +n.dataset.dec
-        const o = { v: 0 }
-        gsap.to(o, {
-          v: to, duration: 1.8, ease: 'expo.out',
-          onUpdate: () => { n.textContent = o.v.toFixed(dec) },
-          onComplete: () => { n.textContent = to.toFixed(dec) },
-          scrollTrigger: { trigger: n, start: 'top 85%', once: true },
-        })
-      })
       gsap.from('.fig', { '--rule': 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.figures', start: 'top 85%', once: true } })
     }, el)
-    return () => { ctx.revert(); el.querySelectorAll('[data-count]').forEach((n) => { n.textContent = parseFloat(n.dataset.count).toFixed(+n.dataset.dec) }) }
+    return () => ctx.revert()
   }), [])
 
   return (
@@ -65,7 +62,7 @@ export function Grades() {
           {MARKS.map((m) => (
             <div className="fig" key={m.label}>
               <dt className="label">{m.label}</dt>
-              <dd className="fig__n"><span data-count={m.num} data-dec={m.dec}>{m.num.toFixed(m.dec)}</span><small>{m.of}</small></dd>
+              <dd className="fig__n"><span data-soak="">{m.num.toFixed(m.dec)}</span><small>{m.of}</small></dd>
               <dd className="fig__line">{m.line}</dd>
             </div>
           ))}
@@ -163,17 +160,25 @@ export function Programmes() {
     const on = (e) => setThemeKey(e.detail)
     window.addEventListener('ar:theme', on)
     const el = ref.current
-    let io = null
+    let io = null, ahead = null
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '800px 0px' })
       io.observe(el)
+      // the photographs stand side by side, so the browser would fetch each one only as it slides in, too late for its
+      // ink: all three are fetched two screens before the section
+      ahead = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.querySelectorAll('.prog__pic img').forEach((i) => { i.loading = 'eager' }); ahead.disconnect() } }, { rootMargin: '1800px 0px' })
+      ahead.observe(el)
     } else setNear(true)
-    return () => { window.removeEventListener('ar:theme', on); io?.disconnect() }
+    return () => { window.removeEventListener('ar:theme', on); io?.disconnect(); ahead?.disconnect() }
   }, [])
 
   useEffect(() => addMotion(() => {
     const el = ref.current
     const mm = gsap.matchMedia()
+    const figs = [...el.querySelectorAll('.prog__pic')]
+    // each photograph bleeds open as it comes in: from its lower left when walked sideways, from below on a phone
+    const open = (origin) => figs.map((fig, i) => bleedOver(fig.querySelector('img'), { ink: inkRGB(), origin: [origin[0], origin[1] + i * 0.14], lag: 0.2, dpr: 1.5, pad: 72 }))
+    const onTheme = (bs) => { const f = () => bs.forEach((b) => b.ink(inkRGB())); window.addEventListener('ar:theme', f); return () => window.removeEventListener('ar:theme', f) }
     mm.add('(min-width: 900px)', () => {
       const track = el.querySelector('.prog__track')
       const dist = () => Math.max(0, track.scrollWidth - window.innerWidth)
@@ -182,10 +187,22 @@ export function Programmes() {
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: () => '+=' + dist(), pin: true, pinType: 'transform', scrub: 0.8, invalidateOnRefresh: true },
       })
-      el.querySelectorAll('.prog__ph img').forEach((img) => {
-        gsap.fromTo(img, { scale: 1.12, xPercent: -4 }, { scale: 1, xPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.prog__ph'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
+      const bs = open([0.02, 0.3]), off = onTheme(bs)
+      figs.forEach((fig, i) => {
+        const o = { v: 0 }
+        gsap.to(o, { v: 1, ease: 'none', onUpdate: () => bs[i].set(o.v), scrollTrigger: { trigger: fig, containerAnimation: tween, start: 'left 96%', end: 'left 34%', scrub: true } })
+        const img = fig.querySelector('img'), d = { v: -4 }
+        gsap.to(d, { v: 4, ease: 'none', onUpdate: () => { img.style.transform = `translateX(${d.v}%) scale(1.1)`; bs[i].view(1.1, d.v / 100) }, scrollTrigger: { trigger: fig, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
       })
-      return () => el.classList.remove('is-sideways')
+      return () => { off(); bs.forEach((b) => b.destroy()); figs.forEach((f) => { f.querySelector('img').style.transform = '' }); el.classList.remove('is-sideways') }
+    })
+    mm.add('(max-width: 899px)', () => {
+      const bs = open([0.3, 0.05]), off = onTheme(bs)
+      figs.forEach((fig, i) => {
+        const o = { v: 0 }
+        gsap.to(o, { v: 1, ease: 'none', onUpdate: () => bs[i].set(o.v), scrollTrigger: { trigger: fig, start: 'top 88%', end: 'top 34%', scrub: 0.3 } })
+      })
+      return () => { off(); bs.forEach((b) => b.destroy()) }
     })
     return () => mm.revert()
   }), [])
@@ -246,6 +263,29 @@ const Kit = ({ items }) => (
 export function Toolkit() {
   const ref = useRef(null)
   useHeadRise(ref)
+  // the band drifts on its own and is carried along by the scroll, in the direction you scroll
+  useEffect(() => addMotion(() => {
+    const el = ref.current.querySelector('.band'), run = el.querySelector('.band__run')
+    let x = 0, v = 0, way = -1, slow = 1, slowTo = 1, w = 0
+    const measure = () => { w = run.scrollWidth / 2 }
+    const tick = (_, ms) => {
+      const dt = Math.min(ms, 50) / 1000
+      v *= Math.exp(-3.2 * dt)
+      slow += (slowTo - slow) * (1 - Math.exp(-6 * dt))
+      x += (way * 46 * slow + v) * dt
+      if (w) x = ((x % w) - w) % w
+      run.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${Math.max(-7, Math.min(7, v * -0.006)).toFixed(2)}deg)`
+    }
+    const st = ScrollTrigger.create({
+      trigger: el, start: 'top bottom', end: 'bottom top', onRefresh: measure,
+      onToggle: (s) => { if (s.isActive) { measure(); gsap.ticker.add(tick) } else gsap.ticker.remove(tick) },
+      onUpdate: (s) => { const k = s.getVelocity(); if (Math.abs(k) > 60) way = k > 0 ? -1 : 1; v += (Math.max(-1500, Math.min(1500, -k * 0.55)) - v) * 0.25 },
+    })
+    const still = () => { slowTo = 0.12 }, go = () => { slowTo = 1 }
+    el.addEventListener('pointerenter', still); el.addEventListener('pointerleave', go)
+    run.classList.add('is-driven')
+    return () => { gsap.ticker.remove(tick); st.kill(); el.removeEventListener('pointerenter', still); el.removeEventListener('pointerleave', go); run.classList.remove('is-driven'); run.style.transform = '' }
+  }), [])
   return (
     <section className="sec toolkit" id="toolkit" ref={ref} aria-labelledby="toolkit-h">
       <div className="wrap">
@@ -281,6 +321,7 @@ const JOBS = [
 export function Experience() {
   const ref = useRef(null)
   useHeadRise(ref)
+  useEffect(() => addMotion(() => pourRows(ref.current.querySelectorAll('.job'))), [])
   return (
     <section className="sec experience" id="experience" ref={ref} aria-labelledby="experience-h">
       <div className="wrap">
@@ -321,7 +362,45 @@ const CERTS = [
 export function Certificates() {
   const ref = useRef(null)
   const [on, setOn] = useState(0)
+  const frame = useRef(null)
+  const fx = useRef(null)
+  const shown = useRef(0)
+  const from = useRef(0.5)
   useHeadRise(ref)
+  // on a wide screen one certificate bleeds into the next, the ink coming in level with the row you point at
+  useEffect(() => addMotion(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 900px)', () => {
+      const el = frame.current, canvas = el.querySelector('canvas')
+      let dead = false
+      const first = el.querySelectorAll('img')[shown.current]
+      const start = async () => {
+        const all = [...el.querySelectorAll('img')].map(readyPicture)
+        try { await Promise.all([warmBleed(), all[shown.current]]) } catch { /* createBleed reports it */ }
+        if (dead) return
+        try { fx.current = createBleed(canvas, { ink: inkRGB(), fit: [0, 0.86], lag: 0.36, grain: 2 }); fx.current.set(el.querySelectorAll('img')[shown.current]); el.classList.add('is-inked') }
+        catch (e) { console.info('bleed:', e.message) }
+      }
+      if (first.complete && first.naturalWidth) start(); else first.addEventListener('load', start, { once: true })
+      const onTheme = () => fx.current?.setInk(inkRGB())
+      const ro = new ResizeObserver(() => fx.current?.draw()); ro.observe(canvas)
+      window.addEventListener('ar:theme', onTheme)
+      return () => { dead = true; ro.disconnect(); window.removeEventListener('ar:theme', onTheme); el.classList.remove('is-inked'); fx.current?.destroy(); fx.current = null }
+    })
+    return () => mm.revert()
+  }), [])
+  useEffect(() => {
+    if (shown.current === on) return
+    shown.current = on
+    const img = frame.current.querySelectorAll('img')[on]
+    const go = () => { if (shown.current === on) fx.current?.turn(img, { origin: [0, from.current], dur: 0.95 }) }
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true })
+  }, [on])
+  function pick(e, i) {
+    const r = frame.current.getBoundingClientRect(), b = e.currentTarget.getBoundingClientRect()
+    if (r.height) from.current = Math.max(0, Math.min(1, 1 - (b.top + b.height / 2 - r.top) / r.height))
+    setOn(i)
+  }
   return (
     <section className="sec certs" id="certificates" ref={ref} aria-labelledby="certificates-h">
       <div className="wrap certs__grid">
@@ -333,7 +412,7 @@ export function Certificates() {
           <ul className="cert-rows">
             {CERTS.map(([key, name, org, when, src, w, h, alt], i) => (
               <li key={key}>
-                <button type="button" className="cert" aria-pressed={on === i} aria-controls="cert-frame" onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+                <button type="button" className="cert" aria-pressed={on === i} aria-controls="cert-frame" onMouseEnter={(e) => pick(e, i)} onFocus={(e) => pick(e, i)} onClick={(e) => pick(e, i)}>
                   <span className="cert__name">{name}</span>
                   <span className="cert__org">{org}</span>
                   <span className="cert__when label">{when}</span>
@@ -343,10 +422,11 @@ export function Certificates() {
             ))}
           </ul>
         </div>
-        <div className="cert-frame" id="cert-frame" aria-live="polite">
+        <div className="cert-frame" id="cert-frame" aria-live="polite" ref={frame}>
           {CERTS.map(([key, , , , src, w, h, alt], i) => (
             <img key={key} className={`cert-frame__img${on === i ? ' is-on' : ''}`} src={src} width={w} height={h} alt={on === i ? alt : ''} aria-hidden={on === i ? undefined : true} loading="lazy" decoding="async" />
           ))}
+          <canvas className="cert-frame__ink" aria-hidden="true" />
         </div>
       </div>
     </section>
@@ -357,20 +437,45 @@ export function Certificates() {
 export function Contact() {
   const ref = useRef(null)
   const [copied, setCopied] = useState(false)
+  const ink = useRef(null)
+  const met = useRef(false)
   useHeadRise(ref)
+  // the last screen: strokes come in from the edges to where the words will be, and "Get in touch." dries out of them
+  const gather = useCallback(() => {
+    const k = ink.current
+    if (!k || met.current) return
+    met.current = true
+    const wide = window.innerWidth > 760, R = wide ? 0.034 : 0.017
+    k.soak(1.9)
+    k.stroke([[-0.05, 0.9], [0.1, 0.5], [0.24, 0.86], [0.46, 0.66]], { dur: 2.1, amount: 0.36, radius: R })
+    k.stroke([[1.05, 0.95], [0.86, 0.5], [0.78, 0.34], [0.5, 0.5]], { dur: 2.4, delay: 0.15, amount: 0.36, radius: R * 1.15 })
+    k.stroke([[0.05, -0.05], [0.12, 0.36], [0.3, 0.42], [0.55, 0.52]], { dur: 2.2, delay: 0.3, amount: 0.3, radius: R * 0.9 })
+  }, [])
+  const onReady = useCallback((live, drawsType) => {
+    ink.current = live
+    const el = ref.current
+    if (live && drawsType && motionOn()) live.setSoak(0)
+    else met.current = true
+    el.classList.add('is-in')
+    if (!met.current && el.getBoundingClientRect().top < window.innerHeight * 0.55) gather()
+  }, [gather])
+  useEffect(() => addMotion(() => {
+    const st = ScrollTrigger.create({ trigger: ref.current, start: 'top 55%', once: true, onEnter: gather })
+    return () => st.kill()
+  }), [gather])
   async function copy() {
     try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2200) }
     catch (e) { window.location.href = `mailto:${EMAIL}` }
   }
   return (
     <footer className="contact" id="contact" ref={ref} aria-labelledby="contact-h">
-      <Ink hostRef={ref} seedDelay={400} />
+      <Ink hostRef={ref} type=".contact__h > span" calm=".reach, .contact__foot, .contact__top" near onReady={onReady} />
       <div className="wrap contact__in">
         <div className="contact__top">
           <a className="head__name contact__mark" href="#top" aria-label="Adarsh Reddy, back to the top"><span>Adarsh</span><span>Reddy</span></a>
           <a className="label contact__up" href="#top">Back to top<Arrow up /></a>
         </div>
-        <Rise id="contact-h" className="contact__h" lines={['Get in', 'touch.']} />
+        <h2 id="contact-h" className="contact__h"><span>Get in</span><span>touch.</span></h2>
         <ul className="reach">
           <li>
             <span className="label">Email</span>

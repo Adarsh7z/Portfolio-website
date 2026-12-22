@@ -17,8 +17,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#e9e9e5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9e9e5">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 
@@ -33,25 +32,28 @@
 @font-face { font-family: "Meshed Display"; src: url("./fonts/MeshedDisplay-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Merchant"; src: url("./fonts/Merchant-Light.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 </style>
-<!-- theme and motion settle before the first paint: a saved choice wins, then the system setting -->
+<!-- theme and motion settle before the first paint. The page starts light for everyone; dark is the visitor's own choice
+     and is remembered. Motion follows the system setting until the visitor chooses. -->
 <script>
 (function () {
   var h = document.documentElement, t = null, m = null
   try { t = localStorage.getItem('ar-theme'); m = localStorage.getItem('ar-motion') } catch (e) {}
-  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  if (t !== 'dark') t = 'light'
+  if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#121211'
   if (!m) m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
   h.dataset.theme = t
   h.dataset.motion = m
   h.classList.add('js')
-  try { if (!sessionStorage.getItem('ar-seen') && m === 'on' && !navigator.webdriver) h.classList.add('is-loading') } catch (e) {}
 })()
 </script>
 </head>
 <body>
 <!-- type: service (a person who is hired; site-kind other). The look is pinned by the client to a reference site's
      flow: light paper and ink first with a dark switch, large uppercase type, smooth scroll and scroll-driven moments.
-     Moments: the word-by-word statement (#about), the sideways programmes (#programmes), the pinned work gallery (#work).
-     Effects: the WebGL ink field (hero and contact) and the globe (#grades), both asked for by the client. -->
+     Moments: the name soaking in (#top), the portrait developing (#about), the sideways programmes (#programmes), the
+     pinned work gallery (#work), the ink gathering to the last heading (#contact).
+     Effects: one ink throughout (lib/ink.js, lib/bleed.js, lib/flood.js) and the globe (#programmes), both asked for by
+     the client. -->
 <div id="root"></div>
 <noscript><p style="padding:24px">This portfolio needs JavaScript. Email anamadarshreddy@gmail.com or download the résumé at docs/Adarsh-Reddy-Resume.pdf.</p></noscript>
 <script type="module" src="/src/main.jsx"></script>
