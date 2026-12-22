@@ -13,12 +13,12 @@ colors:
   text-dark: "#d6d6cf"
   muted-dark: "#9d9d95"
 typography:
-  name:
-    fontFamily: "Meshed Display, Georgia, serif"
-    fontSize: "clamp(84px, 17.5vw, 300px)"
-    fontWeight: 300
-    lineHeight: 0.84
-    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Absans, Geist, system-ui, sans-serif"
+    fontSize: "clamp(44px, min(11.6vw, 25vh), 280px)"
+    fontWeight: 400
+    lineHeight: 0.9
+    letterSpacing: "-0.035em"
   display:
     fontFamily: "Absans, Geist, system-ui, sans-serif"
     fontSize: "clamp(46px, 6.4vw, 96px)"
@@ -76,9 +76,9 @@ components:
 
 ## Overview
 
-An ink-and-paper monograph. The page is one warm-grey sheet with near-black ink: one uppercase grotesk (Absans) for every heading and label, Meshed Display Light for the name and the grade figures, Geist for reading. There are no cards and no tints beyond the paper's second shade; hairlines, scale and white space do the structuring.
+An ink-and-paper monograph. The page is one warm-grey sheet with near-black ink: one uppercase grotesk (Absans) for every heading and label, Meshed Display Light for the grade figures, Geist for reading. There are no cards and no tints beyond the paper's second shade; hairlines, scale and white space do the structuring.
 
-The motion is one ink, from the first screen to the last. The name soaks into the paper as wet ink and a brush stroke bends its letters. The portrait and the programme photographs develop inside spreading ink. Headings and figures soak in on the way down, one certificate or showcase site bleeds into the next, a job row fills with ink from the pointer, the menu and the Dark switch flood the page, and on the last screen the strokes gather to "Get in touch." and dry away. Ink is the only effect: anything that moves is ink arriving, being pushed, or drying. Two scroll moments still carry the story: the programmes abroad walk sideways, and the showcase holds while its four sites turn.
+The motion is one ink, from the first screen to the last. His titles soak into the paper as wet ink and a brush stroke bends their letters; every five to six seconds water lifts one off the sheet while the next soaks in behind it. The portrait and the programme photographs develop inside spreading ink. Headings and figures soak in on the way down, one certificate or showcase site bleeds into the next, a job row fills with ink from the pointer, the menu and the Dark switch flood the page, and on the last screen the strokes gather to "Get in touch." and dry away. Ink is the only effect: anything that moves is ink arriving, being pushed, or drying. Two scroll moments still carry the story: the programmes abroad walk sideways, and the showcase holds while its four sites turn.
 
 Light is the default for every first visit, whatever the computer's own setting, picked for daytime reading by admissions staff; a Dark switch inverts paper and ink. A Motion switch stops every moving part and lays the pinned moments out as plain lists. The Clinic Desk case study uses the same paper, ink, rules and type as every other section; its app screenshots are the only other colour on the page.
 
@@ -100,7 +100,7 @@ Light is the default for every first visit, whatever the computer's own setting,
 ## Typography
 
 ### Hierarchy
-- **Name**: Meshed Display Light, up to 300px, two lines, the second pushed to the right edge. Used for "Adarsh Reddy" only.
+- **Titles** (first screen): Absans uppercase, up to 280px, two words on two lines, the first at the left edge under his name and the second pushed to the right edge. Digital Marketer, Web Developer, AI-Powered Analytics, Growth Marketer, Content Strategist. Two words each, none longer than ten letters, and only what the page or the résumé backs up. His name is not repeated here: it stands top left, and "Hi, I'm Adarsh." follows.
 - **Display**: Absans uppercase, 46 to 96px, tracking -0.03em, line-height 0.9. Section headings, "Clinic Desk" included, set in one to three lines that soak in once (they rise from a mask on phones and in Safari).
 - **Figures**: Meshed Display Light, up to 360px, tabular. They soak in and never count up, so no wrong number is ever on screen.
 - **Item titles**: Absans uppercase, 16 to 42px (jobs, programmes, certificates, tools).
@@ -169,4 +169,4 @@ Square corners everywhere except the pill: buttons, the Menu control and the swi
 - Don't add cards, tinted panels or an accent colour.
 - Don't count figures up, and don't hold the page behind a loading screen.
 - Don't put a label above a heading.
-- Don't use Meshed for anything but the name, the Clinic Desk title and the figures.
+- Don't use Meshed for anything but the figures.

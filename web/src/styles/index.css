@@ -20,7 +20,7 @@
   --gut: clamp(20px, 4vw, 56px);
   --max: 1440px;
   --pad: clamp(80px, 9.5vh, 140px);
-  --t-mega: clamp(84px, 17.5vw, 300px);
+  --t-mega: clamp(44px, min(11.6vw, 25vh), 280px);
   --t-display: clamp(46px, 6.4vw, 96px);
   --t-lead: clamp(20px, 1.5vw, 23px);
   /* reading text, from the longest passages to the smallest notes, then the capitals */
@@ -211,19 +211,25 @@ main { overflow-x: clip; }
 
 /* ---------------------------------------------------------------- hero */
 .hero { position: relative; isolation: isolate; -webkit-user-select: none; user-select: none; height: 100svh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 110px var(--gut) 90px; }
-.hero__name { width: 100%; max-width: var(--max); margin-inline: auto; display: flex; flex-direction: column; font: 300 var(--t-mega)/0.84 var(--font-name); letter-spacing: -0.02em; color: var(--ink); pointer-events: none; }
-.hero .line { display: block; overflow: hidden; padding: 0.02em 0.04em 0.1em 0; }
+/* edge to edge, so the first word stands under his name and the second under the switches */
+.hero__roles { display: grid; width: 100%; font: 400 var(--t-mega)/0.9 var(--font-display); letter-spacing: -0.035em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
+/* the titles lie on top of one another; the ink moves from one to the next, or they fade when there is none */
+.role { grid-area: 1 / 1; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+.role.is-on { opacity: 1; visibility: visible; transition: opacity .9s ease .45s, visibility 0s .45s; }
+.has-ink-type .role { transition: none; }
+.hero .line { display: block; overflow: hidden; padding: 0.04em 0.04em 0.06em 0; }
 .hero .line--2 { align-self: flex-end; margin-top: -0.06em; }
 .hero .line__in { display: block; transition: transform 1.5s var(--expo); }
 .hero .line--2 .line__in { transition-delay: 0.1s; }
 .hero__foot { position: absolute; left: var(--gut); right: var(--gut); bottom: 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; transition: opacity 1s ease .5s; }
+@media (min-width: 1200px) { .hero__foot { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); } }
 .hero__who { color: var(--ink); }
 .hero__hint { font-size: var(--t-small); line-height: 1.4; color: var(--muted); text-align: center; padding-bottom: 12px; }
 .hero__down { justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); }
 .hero__down .arrow { width: 12px; height: 12px; }
 .if-coarse { display: none; }
 @media (hover: none) { .if-fine { display: none; } .if-coarse { display: inline; } }
-/* until the ink is ready the name waits; when the ink draws the letters itself, the text underneath turns clear */
+/* until the ink is ready the words wait; when the ink draws the letters itself, the text underneath turns clear */
 :root.js[data-motion="on"] .hero:not(.is-in) .line__in { transform: translateY(112%); opacity: 0; animation: name-safety 0s 4s forwards; }
 @keyframes name-safety { to { transform: none; opacity: 1; } }
 .has-ink-type .line__in, .has-ink-type .contact__h span { color: transparent; }
@@ -704,7 +710,7 @@ main { overflow-x: clip; }
 /* the smallest phones: the address stays on one line beside its button */
 @media (max-width: 359px) { .reach li { gap: 10px; } .reach__v { font-size: 14px; } .reach .pill { padding: 0 16px; } }
 @media (max-width: 520px) {
-  :root { --t-display: 10vw; --t-mega: 26vw; }
+  :root { --t-display: 10vw; --t-mega: 14vw; }
   .wtext__title { font-size: 10vw; }
   .pills { width: 100%; }
   .about__side .pill, .sec__side .pill { flex: 1 1 100%; }

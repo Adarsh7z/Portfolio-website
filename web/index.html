@@ -24,8 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<!-- self-hosted faces (public/fonts, see LICENSES.md); the two the first screen needs load early -->
-<link rel="preload" href="./fonts/MeshedDisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
+<!-- self-hosted faces (public/fonts, see LICENSES.md); the one the first screen needs loads early -->
 <link rel="preload" href="./fonts/Absans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Absans"; src: url("./fonts/Absans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -50,7 +49,7 @@
 <body>
 <!-- type: service (a person who is hired; site-kind other). The look is pinned by the client to a reference site's
      flow: light paper and ink first with a dark switch, large uppercase type, smooth scroll and scroll-driven moments.
-     Moments: the name soaking in (#top), the portrait developing (#about), the sideways programmes (#programmes), the
+     Moments: his titles soaking in and washing out (#top), the portrait developing (#about), the sideways programmes (#programmes), the
      pinned work gallery (#work), the ink gathering to the last heading (#contact).
      Effects: one ink throughout (lib/ink.js, lib/bleed.js, lib/flood.js) and the globe (#programmes), both asked for by
      the client. -->

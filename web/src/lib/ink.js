@@ -130,10 +130,18 @@ void main () {
 }`
 const SHOW_TYPE = `#version 300 es
 precision highp float; in vec2 vUv; out vec4 frag;
-uniform sampler2D uDye, uVel, uType; uniform vec2 uRes, uDyeTexel, uVelTexel; uniform vec3 uInk, uPaper;
-uniform float uStrength, uCap, uWash, uSoak, uRun, uBend, uTypeOn; uniform vec4 uCalm[4];
+uniform sampler2D uDye, uVel, uType, uOld; uniform vec2 uRes, uDyeTexel, uVelTexel; uniform vec3 uInk, uPaper;
+uniform float uStrength, uCap, uWash, uSoak, uRun, uBend, uTypeOn, uOut, uFrom; uniform vec4 uCalm[4];
 ${NOISE}${INKING}
 float fbm (vec2 p) { return noise(p) * 0.55 + noise(p * 2.1 + 7.3) * 0.3 + noise(p * 4.3 + 3.1) * 0.15; }
+// water lifts the letters: it carries the ink off in curls
+vec2 carried (vec2 w, float t) {
+  float e = 0.12;
+  vec2 c = w * 2.6 + vec2(0.0, t * 0.9);
+  vec2 curl = vec2(fbm(c + vec2(0.0, e)) - fbm(c - vec2(0.0, e)), fbm(c - vec2(e, 0.0)) - fbm(c + vec2(e, 0.0))) / e;
+  vec2 fine = vec2(noise(w * 13.0) - 0.5, noise(w * 13.0 + 9.0) - 0.5);
+  return curl * 0.055 + fine * 0.018 + vec2(0.0, 0.05);
+}
 void main () {
   float asp = uRes.x / uRes.y;
   float d = texture(uDye, vUv).r * uStrength;
@@ -156,17 +164,14 @@ void main () {
     if (uRun > 0.001) {
       vec2 w = vUv * vec2(asp, 1.0);
       wet = clamp(uRun * 1.9 - fbm(w * 2.3 + 4.0) * 0.9, 0.0, 1.0);
-      float e = 0.12;
-      vec2 c = w * 2.6 + vec2(0.0, uRun * 0.9);
-      vec2 curl = vec2(fbm(c + vec2(0.0, e)) - fbm(c - vec2(0.0, e)), fbm(c - vec2(e, 0.0)) - fbm(c + vec2(e, 0.0))) / e;
-      vec2 fine = vec2(noise(w * 13.0) - 0.5, noise(w * 13.0 + 9.0) - 0.5);
-      uv -= (curl * 0.055 + fine * 0.018 + vec2(0.0, 0.05)) * wet * vec2(1.0 / asp, 1.0);
+      uv -= carried(w, uRun) * wet * vec2(1.0 / asp, 1.0);
     }
-    // soaking in: blots first, then the strokes draw together and dry sharp, left to right
+    // soaking in: blots first, then the strokes draw together and dry sharp, from the side the brush comes in
+    float side = mix(vUv.x, 1.0 - vUv.x, uFrom);
     float k = 1.0;
     if (uSoak < 1.0) {
       float n = fbm(vUv * vec2(asp, 1.0) * 5.0);
-      k = clamp((uSoak * 1.75 - n * 0.42 - vUv.x * 0.33), 0.0, 1.0);
+      k = clamp((uSoak * 1.75 - n * 0.42 - side * 0.33), 0.0, 1.0);
     }
     float lod = (1.0 - k) * (1.0 - k) * 6.0 + wet * 4.6;
     float t = textureLod(uType, uv, lod).a;
@@ -176,6 +181,13 @@ void main () {
       m = smoothstep(th - w, th + w, t) * smoothstep(0.0, 0.12, k);
       m = mix(m, t, smoothstep(0.86, 1.0, k));
     } else m = t;
+    // the words before these: washed out the same way, until nothing is left of them
+    if (uOut < 1.0) {
+      vec2 w = vUv * vec2(asp, 1.0);
+      float off = clamp(uOut * 1.75 - fbm(w * 3.1 + 9.0) * 0.42 - side * 0.33, 0.0, 1.0);
+      float o = textureLod(uOld, uv - carried(w, uOut) * off * vec2(1.0 / asp, 1.0), off * 4.6 + wet * 4.6).a;
+      m = max(m, mix(o, smoothstep(0.02, 0.8, o) * 0.78, smoothstep(0.0, 0.35, off)) * (1.0 - smoothstep(0.3, 1.0, off)));
+    }
     m = mix(m, smoothstep(0.02, 0.8, m) * 0.78, smoothstep(0.0, 0.35, wet)) * (1.0 - smoothstep(0.3, 1.0, wet) * 0.88);
   }
   // letters turn to paper over dense ink, judged on the smooth density so the edge stays clean
@@ -361,8 +373,8 @@ export function createInk(canvas, opts = {}) {
   }
 
   const calm = new Float32Array(16)
-  let typeTex = null, typeEls = null, typeOn = false
-  const look = { soak: opts.soaked === false ? 0 : 1, run: 0 }
+  let desk = null, typeTex = null, oldTex = null, typeEls = null, typeOn = false
+  const look = { soak: opts.soaked === false ? 0 : 1, run: 0, out: 1, from: 0 }
   function draw() {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
@@ -377,6 +389,8 @@ export function createInk(canvas, opts = {}) {
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, typeTex); gl.uniform1i(u.uType, 2)
       gl.uniform3f(u.uPaper, o.paper[0], o.paper[1], o.paper[2])
       gl.uniform1f(u.uSoak, look.soak); gl.uniform1f(u.uRun, look.run); gl.uniform1f(u.uBend, o.bend); gl.uniform1f(u.uTypeOn, 1)
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, oldTex || typeTex); gl.uniform1i(u.uOld, 3)
+      gl.uniform1f(u.uOut, oldTex ? look.out : 1); gl.uniform1f(u.uFrom, look.from)
     }
     blit(null)
   }
@@ -387,8 +401,8 @@ export function createInk(canvas, opts = {}) {
     const box = canvas.getBoundingClientRect()
     if (!box.width) return false
     const kx = canvas.width / box.width, ky = canvas.height / box.height
-    const c = document.createElement('canvas')
-    c.width = canvas.width; c.height = canvas.height
+    const c = desk || (desk = document.createElement('canvas'))
+    c.width = canvas.width; c.height = canvas.height // this also wipes it
     const x = c.getContext('2d')
     x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'
     for (const el of typeEls) {
@@ -527,9 +541,9 @@ export function createInk(canvas, opts = {}) {
   }
 
   // no ink and no current left: clean paper, and letters that stand straight
-  function wipe() {
+  function wipe(all = true) {
     gl.clearColor(0, 0, 0, 1)
-    for (const t of [dye.read, vel.read, pres.read]) { gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb); gl.clear(gl.COLOR_BUFFER_BIT) }
+    for (const t of all ? [dye.read, vel.read, pres.read] : [vel.read, pres.read]) { gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb); gl.clear(gl.COLOR_BUFFER_BIT) }
   }
   // the pace is judged on the middle one of every 30 frames, so a single hitch counts for nothing
   let gaps = []
@@ -539,7 +553,7 @@ export function createInk(canvas, opts = {}) {
     gaps = []
     if (mid > 45 && eased) {
       eased = 2; paused = true; stilled = true
-      strokes.length = 0; tweens = []; look.soak = 1; look.run = 0
+      strokes.length = 0; tweens = []; look.soak = 1; look.run = 0; look.out = 1
       wipe()
       opts.onStop?.()
     } else if (mid > 24 && !eased) {
@@ -559,7 +573,7 @@ export function createInk(canvas, opts = {}) {
     const dt = Math.min((now - (lastT || now)) / 1000, 1 / 30) || 1 / 60
     lastT = now
     if (ptr.moved) { hand.to(ptr.x, ptr.y, dt); ptr.moved = false } else if (now - ptr.last > 160) hand.lift()
-    if (o.drift && now - ptr.last > 3200 && now > idleAt) idleAt = now + idleStroke() + rnd(900, 1700)
+    if (o.drift && !o.cued && now - ptr.last > 3200 && now > idleAt) idleAt = now + idleStroke() + rnd(900, 1700)
     if (o.drift) { const live = now - ptr.last < 2600; rate += ((live ? 1 : CALM) - rate) * (1 - Math.exp(-(live ? 8 : 1.1) * dt)) }
     const sim = dt * rate
     runStrokes(dt, sim)
@@ -602,6 +616,7 @@ export function createInk(canvas, opts = {}) {
         b.to(x, y, 1 / 60, { amount: o.amount * (0.3 + 0.7 * Math.sin(Math.PI * k)), radius: o.radius * 1.15, force: 0.8 })
         step(1 / 60)
       }
+      wipe(false) // the ink stays, the current goes: nothing moves, so no letter leans
     }
     draw()
   }
@@ -614,6 +629,21 @@ export function createInk(canvas, opts = {}) {
       typeEls = els
       typeOn = paintType()
       return typeOn
+    },
+    // other words in the same place: the ones on the page wash out while these soak in behind them. If nobody is stirring,
+    // a sweep of ink crosses at the same time and the words change in the direction it travels.
+    retype(els, { out = 1.3, wait = 0.5, dur = 1.8 } = {}) {
+      if (!typeOn || eased > 1) return false
+      ;[typeTex, oldTex] = [oldTex, typeTex]
+      typeEls = els
+      if (!paintType()) { [typeTex, oldTex] = [oldTex, typeTex]; return false }
+      if (paused) { look.soak = look.out = 1; draw(); return true }
+      if (o.drift && performance.now() - ptr.last > 2600) { look.from = SWEEPS[sweep % SWEEPS.length][0][0] > 0.5 ? 1 : 0; idleStroke() }
+      look.out = look.soak = 0
+      tweens = tweens.filter((w) => w.key !== 'soak' && w.key !== 'out')
+      tweens.push({ key: 'out', from: 0, to: 1, dur: out, t: 0 }, { key: 'soak', from: 0, to: 1, dur, t: -wait })
+      kick()
+      return true
     },
     soak(dur = 1.7, done) { look.soak = 0; tweens = tweens.filter((w) => w.key !== 'soak'); tweens.push({ key: 'soak', from: 0, to: 1, dur, t: 0, done }); kick() },
     setSoak(v) { look.soak = v; kick() },
@@ -630,7 +660,7 @@ export function createInk(canvas, opts = {}) {
     setPaused(v) {
       if (eased > 1) return
       paused = v
-      if (v) { cancelAnimationFrame(raf); raf = 0; strokes.length = 0; look.run = 0; look.soak = 1; still() } else kick()
+      if (v) { cancelAnimationFrame(raf); raf = 0; strokes.length = 0; look.run = 0; look.soak = 1; look.out = 1; tweens = []; wipe(); stilled = false; still() } else kick()
     },
     setInk(ink, paper, cap) { o.ink = ink; if (paper) o.paper = paper; if (cap) o.cap = cap; if (paused || !raf) draw() },
     setCalm(els) { calmEls = els; paintCalm() },
@@ -642,6 +672,7 @@ export function createInk(canvas, opts = {}) {
       host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerdown', onDown)
       ;[vel, dye, div, curlT, pres].forEach((t) => t && t.free())
       if (typeTex) gl.deleteTexture(typeTex)
+      if (oldTex) gl.deleteTexture(oldTex)
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     },
   }
