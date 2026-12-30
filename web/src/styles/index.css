@@ -617,7 +617,7 @@ main { overflow-x: clip; }
 .cl-view { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 16px var(--gut) 18px; background: color-mix(in srgb, var(--paper) 97%, transparent); animation: fade-in .35s ease both; }
 .cl-view__top { display: flex; justify-content: space-between; align-items: center; }
 .cl-view__n { color: var(--muted); font-variant-numeric: tabular-nums; }
-.cl-view__fig { display: grid; place-items: center; min-height: 0; }
+.cl-view__fig { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; }
 .cl-view__fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16); animation: cl-pop .55s var(--expo) both; }
 @keyframes cl-pop { from { opacity: 0; transform: scale(0.98); } }
 .cl-view__foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; }
@@ -639,6 +639,9 @@ main { overflow-x: clip; }
   .cl-g--phone { grid-column: span 1; }
   .cl-g:nth-child(3) .cl-shot { flex: none; aspect-ratio: 16 / 10; }
   .cl-stage__phone { width: 24%; right: 14px; bottom: -12%; }
+  /* the caption stops short of the small phone and wraps beside it */
+  .cl-live { align-items: flex-start; padding-right: calc(24% + 28px); line-height: 1.5; }
+  .cl-live span { flex: none; margin-top: 0.5em; }
   .cl-view__cap { display: none; }
   .cl-view__foot { grid-template-columns: auto auto; justify-content: space-between; }
 }
@@ -672,6 +675,12 @@ main { overflow-x: clip; }
 @media (max-width: 1100px) {
   .head__nav { gap: 16px; }
   .head__switches .sw__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+/* the narrowest header that still shows its links: closer spacing keeps the Dark switch inside the margin */
+@media (min-width: 900px) and (max-width: 960px) {
+  .head { gap: 20px; }
+  .head__nav { gap: 12px; }
+  .head__link { letter-spacing: 0.08em; }
 }
 @media (max-width: 899px) {
   :root { --t-lead: 19px; --t-text: 18.5px; --t-body: 17.5px; --t-note: 16.5px; --t-small: 15.5px; --t-label: 12.5px; --t-label-s: 12px; }

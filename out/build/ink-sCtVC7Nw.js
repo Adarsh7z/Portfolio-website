@@ -1,4 +1,4 @@
-import{n as e}from"./index-ldtvNKbD.js";var t=`
+import{n as e}from"./index-ByukYwnA.js";var t=`
 precision highp float;
 attribute vec2 aPos;
 uniform vec2 texelSize;

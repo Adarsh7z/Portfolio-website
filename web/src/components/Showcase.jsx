@@ -12,10 +12,10 @@ import { Arrow } from './About.jsx'
 const WORK = [
   { key: 'dental', title: "Dr. Anam's Dental", role: 'Website · Design and build', desc: "The clinic's public website: every treatment, the specialists and the way to the clinic.",
     img: 'media/work/dental.webp', href: 'https://anamsdentalclinic.pages.dev/',
-    alt: "Dr. Anam's Dental home page: a treatment room under the headline Experienced Care, Confident Smiles" },
+    alt: "Dr. Anam's Dental home page: a treatment room behind the headline Dental Care for Confident Smiles" },
   { key: 'clinic', title: 'Clinic Desk', role: 'Web app · Design and build', desc: "The reception desk and doctor's dashboard for my father's dental clinic, with a separate sign-in for each.",
     img: 'media/work/clinic.webp', href: 'https://anams-clinic.anamadarshreddy.workers.dev/', more: '#clinic-desk',
-    alt: "Clinic Desk's sign-in page: Dr. Anam's Dental Clinic above a Doctor card and a Reception desk card" },
+    alt: "Clinic Desk's sign-in page: the Dr. Anam's Dental logo above a Doctor card and a Reception desk card" },
   { key: 'erise', title: 'Male Order Erise', role: 'Pitch site · Design and build', desc: 'A website for a made-to-measure menswear store in Ahmedabad: tailored shirts, kurtas and blazers.',
     img: 'media/work/erise.webp', href: 'https://themaleerise.pages.dev/',
     alt: "Male Order Erise's home page: Tailored shirts, kurtas and blazers, above a ring of a kurta and two blazers" },
